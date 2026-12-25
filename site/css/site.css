@@ -457,3 +457,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
 @media(min-width:900px){.atende-boneco{width:104px;height:104px}.atende.alto,.em-cena .atende{transform:translateY(-96px)}}
 @media(prefers-reduced-motion:reduce){.atende-boneco,.atende-boneco::before{animation:none}.atende-boneco::before{opacity:0}}
 @media print{.atende{display:none}}
+
+/* ---------- logo oficial no fim da página ---------- */
+.rod-logo{grid-column:1/-1;justify-self:center;text-align:center;padding-block:clamp(24px,5vw,64px) clamp(32px,5vw,72px)}
+.rod-logo img{display:block;width:clamp(200px,56vw,340px);height:auto;margin-inline:auto}
+.rod-logo p{margin-top:28px;color:var(--branco);font-size:clamp(20px,2.2vw,28px);font-weight:300;letter-spacing:-.02em;line-height:1.25}
