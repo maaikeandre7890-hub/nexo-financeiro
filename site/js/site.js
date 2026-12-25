@@ -34,6 +34,7 @@
   };
   botao.addEventListener('click', () => menu(!topo.classList.contains('aberto')));
   $$('.nav a').forEach(a => a.addEventListener('click', () => menu(false)));
+  document.addEventListener('click', e => { if (topo.classList.contains('aberto') && !topo.contains(e.target)) { e.preventDefault(); e.stopPropagation(); menu(false); } }, true);
   addEventListener('keydown', e => { if (e.key === 'Escape' && topo.classList.contains('aberto')) { menu(false); botao.focus(); } });
   estreito.addEventListener('change', () => menu(false));
 
