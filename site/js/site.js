@@ -165,7 +165,12 @@
     const mistura = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
     let visto = -1, viva = -2, pos = null, girando = false, temaAtual = '';
     // posição: -0.6 (preto) | 0 a 4 (um modelo em cada número) | 4.6 (preto)
-    const lerPos = () => { const r = show.getBoundingClientRect(); return -.6 + 5.2 * limite(-r.top / (r.height - innerHeight)); };
+    const lerPos = () => {
+      const r = show.getBoundingClientRect(), h = innerHeight;
+      if (r.top > 0) return -.6 + .35 * (1 - limite(r.top / (h * .75)));            // a cor nasce enquanto a seção entra
+      if (r.bottom < h) return 4.25 + .35 * limite((h - r.bottom) / (h * .75));     // e apaga enquanto ela sai
+      return -.25 + 4.5 * limite(-r.top / (r.height - h));
+    };
     const pintarShow = p => {
       const dentro = Math.min(4, Math.max(0, p)), i = Math.min(3, Math.floor(dentro)), u = suave(.2, .8, dentro - i);
       const luz = suave(-.55, -.2, p) * (1 - suave(4.25, 4.58, p));
@@ -173,7 +178,7 @@
       raiz.style.setProperty('--cena', css);
       show.style.setProperty('--luz', luz.toFixed(3));
       show.style.setProperty('--entra', ((1 - suave(-.6, -.1, p)) * 26 - suave(4.3, 4.6, p) * 26).toFixed(2) + 'vh');
-      const r = show.getBoundingClientRect(), cena = r.top <= 40 && r.bottom >= innerHeight * .5 && luz > .02;
+      const r = show.getBoundingClientRect(), cena = r.top <= 40 && r.bottom >= 64 && luz > .02;
       raiz.classList.toggle('em-cena', cena);
       raiz.classList.toggle('claro', cena && fundo[0] * .3 + fundo[1] * .59 + fundo[2] * .11 > 150);
       const t = cena ? css : '#080808'; if (t !== temaAtual) { temaAtual = t; tema.setAttribute('content', t); }
@@ -197,7 +202,7 @@
     addEventListener('scroll', rolarShow, { passive: true }); addEventListener('resize', rolarShow);
     bolas.forEach((a, k) => a.addEventListener('click', e => {
       e.preventDefault(); const r = show.getBoundingClientRect();
-      scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (k + .6) / 5.2, behavior: 'smooth' });
+      scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (k + .25) / 4.5, behavior: 'smooth' });
     }));
     // os quadros só baixam quando a pessoa está chegando perto; primeiro um a cada sete, depois o resto
     new IntersectionObserver(async (e, o) => {
