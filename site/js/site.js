@@ -153,6 +153,63 @@
   };
   if (document.readyState === 'complete') carregarQuadros(); else addEventListener('load', carregarQuadros);
 
+  /* ---- smartphones: cada modelo pinta a tela inteira; ao sair da seção volta o preto ---- */
+  const show = $('#show');
+  if (show && !calmo.matches) {
+    raiz.classList.add('tocando');
+    const GIRO = 14, TOT = GIRO * 4 + 1, folhas = [], tema = $('meta[name="theme-color"]');
+    const cor = $$('.cor', show), bolas = $$('.paleta a', show), cv = $('canvas', show), cx = cv.getContext('2d');
+    const estilo = getComputedStyle($('.revenda')), PRETO = [8, 8, 8];
+    const rgb = cor.map(a => { const h = estilo.getPropertyValue('--' + a.dataset.cor).trim(); return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); });
+    const suave = (a, b, v) => { const t = limite((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const mistura = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+    let visto = -1, viva = -2, pos = null, girando = false, temaAtual = '';
+    // posição: -0.6 (preto) | 0 a 4 (um modelo em cada número) | 4.6 (preto)
+    const lerPos = () => { const r = show.getBoundingClientRect(); return -.6 + 5.2 * limite(-r.top / (r.height - innerHeight)); };
+    const pintarShow = p => {
+      const dentro = Math.min(4, Math.max(0, p)), i = Math.min(3, Math.floor(dentro)), u = suave(.2, .8, dentro - i);
+      const luz = suave(-.55, -.2, p) * (1 - suave(4.25, 4.58, p));
+      const fundo = mistura(PRETO, mistura(rgb[i], rgb[i + 1], suave(.3, .7, u)), luz), css = `rgb(${fundo})`;
+      raiz.style.setProperty('--cena', css);
+      show.style.setProperty('--luz', luz.toFixed(3));
+      show.style.setProperty('--entra', ((1 - suave(-.6, -.1, p)) * 26 - suave(4.3, 4.6, p) * 26).toFixed(2) + 'vh');
+      const r = show.getBoundingClientRect(), cena = r.top <= 40 && r.bottom >= innerHeight * .5 && luz > .02;
+      raiz.classList.toggle('em-cena', cena);
+      raiz.classList.toggle('claro', cena && fundo[0] * .3 + fundo[1] * .59 + fundo[2] * .11 > 150);
+      const t = cena ? css : '#080808'; if (t !== temaAtual) { temaAtual = t; tema.setAttribute('content', t); }
+      const n = Math.round(p), v = p > -.32 && p < 4.36 && Math.abs(p - n) < .34 ? n : -1;
+      if (v !== viva) { viva = v; cor.forEach((a, k) => a.classList.toggle('viva', k === v)); bolas.forEach((a, k) => a.classList.toggle('viva', k === v)); }
+      let q = Math.round((i + u) * GIRO);
+      while (q > 0 && !folhas[q]) q--;
+      if (folhas[q] && q !== visto) { cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(folhas[q], 0, 0, cv.width, cv.height); visto = q; }
+    };
+    const girar = () => {
+      const alvo = lerPos(); pos = pos === null ? alvo : pos + (alvo - pos) * .16;
+      if (Math.abs(alvo - pos) < .002) pos = alvo;
+      pintarShow(pos);
+      if (pos !== alvo) requestAnimationFrame(girar); else girando = false;
+    };
+    const rolarShow = () => {
+      const r = show.getBoundingClientRect();
+      if (r.top > innerHeight * 1.2 || r.bottom < -innerHeight * .2) { if (raiz.classList.contains('em-cena')) pintarShow(r.top > 0 ? -.6 : 4.6); pos = null; return; }
+      if (!girando) { girando = true; requestAnimationFrame(girar); }
+    };
+    addEventListener('scroll', rolarShow, { passive: true }); addEventListener('resize', rolarShow);
+    bolas.forEach((a, k) => a.addEventListener('click', e => {
+      e.preventDefault(); const r = show.getBoundingClientRect();
+      scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (k + .6) / 5.2, behavior: 'smooth' });
+    }));
+    // os quadros só baixam quando a pessoa está chegando perto; primeiro um a cada sete, depois o resto
+    new IntersectionObserver(async (e, o) => {
+      if (!e.some(x => x.isIntersecting)) return; o.disconnect();
+      const ordem = [...Array(TOT).keys()], fila = [...ordem.filter(i => i % 7 === 0), ...ordem.filter(i => i % 7)];
+      const pasta = estreito.matches ? 'm' : 'g'; if (pasta === 'm') { cv.width = 400; cv.height = 506; }
+      const baixar = async () => { while (fila.length) { const i = fila.shift(), m = new Image(); m.src = `assets/show/${pasta}/${String(i).padStart(2, '0')}.webp`; try { await m.decode(); folhas[i] = m; visto = -1; rolarShow(); } catch (x) { /* fica o quadro anterior */ } } };
+      await Promise.all([baixar(), baixar(), baixar(), baixar()]);
+    }, { rootMargin: '250% 0px' }).observe(show);
+    rolarShow();
+  }
+
   /* ---- escolher um serviço preenche o orçamento ---- */
   const form = $('#form'), problema = $('#f-problema'), escolhido = $('[data-escolhido]');
   $$('[data-servico]').forEach(a => a.addEventListener('click', () => {
@@ -186,7 +243,7 @@
     if (ruins.length) { estado.textContent = ruins.length === 1 ? 'Falta preencher um campo.' : `Faltam ${ruins.length} campos.`; ruins[0].focus(); return; }
     if (!temNumero) return;
     const v = n => form.elements[n].value.trim();
-    const texto = [`Olá, Dark Smart! ${v('problema') === 'Comprar smartphone' ? 'Quero consultar um smartphone.' : 'Gostaria de solicitar um orçamento.'}`, '',
+    const texto = [`Olá, Dark Smart! ${v('problema').startsWith('Comprar smartphone') ? 'Quero consultar um smartphone.' : 'Gostaria de solicitar um orçamento.'}`, '',
       `Nome: ${v('nome')}`, `Marca: ${v('marca')}`, `Modelo: ${v('modelo')}`, `Assunto: ${v('problema')}`, `Descrição: ${v('descricao')}`].join('\n');
     const a = document.createElement('a');
     a.href = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`; a.target = '_blank'; a.rel = 'noopener noreferrer';

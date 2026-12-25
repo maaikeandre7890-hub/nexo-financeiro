@@ -136,19 +136,66 @@ if(c.modo==='ACTIVE'||p)d.classList.replace('pre','ativo');if(p)d.classList.add(
 <section class="revenda" id="smartphones" aria-labelledby="t-rev">
   <div class="serv-topo">
     <h2 id="t-rev">Vai trocar de celular?<br>Aqui também tem.</h2>
-    <p class="so-pre">Além do conserto, a Dark Smart vai revender smartphones em Ribeirão Preto.</p>
-    <p class="so-ativo">Escolha o modelo e consulte preço, cor, memória e disponibilidade.</p>
+    <p class="so-pre">Além do conserto, a Dark Smart vai revender smartphones novos e seminovos em Ribeirão Preto.</p>
+    <p class="so-ativo">Novos e seminovos. Escolha o modelo e consulte preço, cor, memória e disponibilidade.</p>
   </div>
   <figure class="foto rev-foto"><img src="assets/seq/vitrine.webp" data-parada="assets/vitrine-1500.webp" width="1280" height="752" loading="lazy" alt="Cinco smartphones em pé, lado a lado, em preto, areia, prata e azul-escuro, com o do centro de tela acesa"><canvas data-seq="vitrine" width="1280" height="752" aria-hidden="true"></canvas></figure>
-  <ul class="modelos">
-    <li><a class="modelo" href="#orcamento" data-servico="Comprar smartphone" data-nome="iPhone 17 Pro Max" data-marca="Apple" data-modelo="iPhone 17 Pro Max"><h3>iPhone 17 Pro Max</h3><span class="d">Apple</span><span class="ir"><span class="so-ativo">Consultar</span><span class="so-pre">Ver quando abre</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
-    <li><a class="modelo" href="#orcamento" data-servico="Comprar smartphone" data-nome="iPhone 17 Pro" data-marca="Apple" data-modelo="iPhone 17 Pro"><h3>iPhone 17 Pro</h3><span class="d">Apple</span><span class="ir"><span class="so-ativo">Consultar</span><span class="so-pre">Ver quando abre</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
-    <li><a class="modelo" href="#orcamento" data-servico="Comprar smartphone" data-nome="Samsung Galaxy" data-marca="Samsung" data-modelo=""><h3>Galaxy</h3><span class="d">Samsung</span><span class="ir"><span class="so-ativo">Consultar</span><span class="so-pre">Ver quando abre</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
-    <li><a class="modelo" href="#orcamento" data-servico="Comprar smartphone" data-nome="Motorola Edge e Moto G" data-marca="Motorola" data-modelo=""><h3>Edge e Moto G</h3><span class="d">Motorola</span><span class="ir"><span class="so-ativo">Consultar</span><span class="so-pre">Ver quando abre</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
-    <li><a class="modelo" href="#orcamento" data-servico="Comprar smartphone" data-nome="Xiaomi Redmi e Poco" data-marca="Xiaomi" data-modelo=""><h3>Redmi e Poco</h3><span class="d">Xiaomi</span><span class="ir"><span class="so-ativo">Consultar</span><span class="so-pre">Ver quando abre</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
-    <li><a class="modelo" href="#orcamento" data-servico="Comprar smartphone" data-nome="Outro modelo" data-marca="" data-modelo=""><h3>Outro modelo</h3><span class="d">Diga qual você procura</span><span class="ir"><span class="so-ativo">Consultar</span><span class="so-pre">Ver quando abre</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a></li>
-  </ul>
-  <p class="mini rev-nota">Imagem ilustrativa, não representa os modelos da lista. Venda sujeita à disponibilidade. As marcas citadas pertencem aos seus fabricantes, e a Dark Smart não é loja oficial deles.</p>
+  <div class="show" id="show">
+    <div class="palco">
+      <div class="palco-luz" aria-hidden="true"></div>
+      <div class="cores">
+      <article class="cor" data-cor="vermelho" style="--c:var(--vermelho);--n:9">
+        <h3><span class="lido">iPhone 17 Pro Max</span><span class="meio-a" aria-hidden="true">iPhone 17</span><span class="meio-b" aria-hidden="true">Pro Max</span></h3>
+        <div class="cor-info">
+          <p class="cor-sub">Apple</p>
+          <p class="cor-estado">Novos e seminovos</p>
+          <div class="cor-acao so-ativo"><a class="btn btn-cor" href="#orcamento" data-nome="iPhone 17 Pro Max novo" data-marca="Apple" data-modelo="iPhone 17 Pro Max" data-servico="Comprar smartphone novo">Consultar novo</a><a class="btn btn-cor vazado" href="#orcamento" data-nome="iPhone 17 Pro Max seminovo" data-marca="Apple" data-modelo="iPhone 17 Pro Max" data-servico="Comprar smartphone seminovo">Consultar seminovo</a></div>
+          <div class="cor-acao so-pre"><a class="btn btn-cor" href="#orcamento" data-nome="iPhone 17 Pro Max" data-marca="Apple" data-modelo="iPhone 17 Pro Max" data-servico="Comprar smartphone novo">Ver quando abre <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
+        </div>
+      </article>
+      <article class="cor" data-cor="laranja" style="--c:var(--laranja);--n:9">
+        <h3><span class="lido">iPhone 17 Pro</span><span class="meio-a" aria-hidden="true">iPhone 17</span><span class="meio-b" aria-hidden="true">Pro</span></h3>
+        <div class="cor-info">
+          <p class="cor-sub">Apple</p>
+          <p class="cor-estado">Novos e seminovos</p>
+          <div class="cor-acao so-ativo"><a class="btn btn-cor" href="#orcamento" data-nome="iPhone 17 Pro novo" data-marca="Apple" data-modelo="iPhone 17 Pro" data-servico="Comprar smartphone novo">Consultar novo</a><a class="btn btn-cor vazado" href="#orcamento" data-nome="iPhone 17 Pro seminovo" data-marca="Apple" data-modelo="iPhone 17 Pro" data-servico="Comprar smartphone seminovo">Consultar seminovo</a></div>
+          <div class="cor-acao so-pre"><a class="btn btn-cor" href="#orcamento" data-nome="iPhone 17 Pro" data-marca="Apple" data-modelo="iPhone 17 Pro" data-servico="Comprar smartphone novo">Ver quando abre <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
+        </div>
+      </article>
+      <article class="cor" data-cor="verde" style="--c:var(--verde);--n:3">
+        <h3><span class="lido">Galaxy</span><span class="meio-a" aria-hidden="true">Gal</span><span class="meio-b" aria-hidden="true">axy</span></h3>
+        <div class="cor-info">
+          <p class="cor-sub">Linha Galaxy, da Samsung</p>
+          <p class="cor-estado">Novos e seminovos</p>
+          <div class="cor-acao so-ativo"><a class="btn btn-cor" href="#orcamento" data-nome="Samsung Galaxy novo" data-marca="Samsung" data-modelo="" data-servico="Comprar smartphone novo">Consultar novo</a><a class="btn btn-cor vazado" href="#orcamento" data-nome="Samsung Galaxy seminovo" data-marca="Samsung" data-modelo="" data-servico="Comprar smartphone seminovo">Consultar seminovo</a></div>
+          <div class="cor-acao so-pre"><a class="btn btn-cor" href="#orcamento" data-nome="Samsung Galaxy" data-marca="Samsung" data-modelo="" data-servico="Comprar smartphone novo">Ver quando abre <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
+        </div>
+      </article>
+      <article class="cor" data-cor="prata" style="--c:var(--prata);--n:2.6">
+        <h3><span class="lido">Moto</span><span class="meio-a" aria-hidden="true">Mo</span><span class="meio-b" aria-hidden="true">to</span></h3>
+        <div class="cor-info">
+          <p class="cor-sub">Linhas Edge e Moto G, da Motorola</p>
+          <p class="cor-estado">Novos e seminovos</p>
+          <div class="cor-acao so-ativo"><a class="btn btn-cor" href="#orcamento" data-nome="Motorola Moto novo" data-marca="Motorola" data-modelo="" data-servico="Comprar smartphone novo">Consultar novo</a><a class="btn btn-cor vazado" href="#orcamento" data-nome="Motorola Moto seminovo" data-marca="Motorola" data-modelo="" data-servico="Comprar smartphone seminovo">Consultar seminovo</a></div>
+          <div class="cor-acao so-pre"><a class="btn btn-cor" href="#orcamento" data-nome="Motorola Moto" data-marca="Motorola" data-modelo="" data-servico="Comprar smartphone novo">Ver quando abre <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
+        </div>
+      </article>
+      <article class="cor" data-cor="azul" style="--c:var(--azul);--n:2.4">
+        <h3><span class="lido">Poco</span><span class="meio-a" aria-hidden="true">Po</span><span class="meio-b" aria-hidden="true">co</span></h3>
+        <div class="cor-info">
+          <p class="cor-sub">Linhas Poco e Redmi, da Xiaomi</p>
+          <p class="cor-estado">Novos e seminovos</p>
+          <div class="cor-acao so-ativo"><a class="btn btn-cor" href="#orcamento" data-nome="Xiaomi Poco novo" data-marca="Xiaomi" data-modelo="" data-servico="Comprar smartphone novo">Consultar novo</a><a class="btn btn-cor vazado" href="#orcamento" data-nome="Xiaomi Poco seminovo" data-marca="Xiaomi" data-modelo="" data-servico="Comprar smartphone seminovo">Consultar seminovo</a></div>
+          <div class="cor-acao so-pre"><a class="btn btn-cor" href="#orcamento" data-nome="Xiaomi Poco" data-marca="Xiaomi" data-modelo="" data-servico="Comprar smartphone novo">Ver quando abre <svg aria-hidden="true"><use href="#i-seta"/></svg></a></div>
+        </div>
+      </article>
+      </div>
+      <div class="aparelho" aria-hidden="true"><canvas width="600" height="760"></canvas></div>
+      <ul class="paleta" aria-label="Modelos"><li><a href="#cor-vermelho" data-ir="0" style="--c:var(--vermelho)" aria-label="Ver iPhone 17 Pro Max"></a></li><li><a href="#cor-laranja" data-ir="1" style="--c:var(--laranja)" aria-label="Ver iPhone 17 Pro"></a></li><li><a href="#cor-verde" data-ir="2" style="--c:var(--verde)" aria-label="Ver Galaxy"></a></li><li><a href="#cor-prata" data-ir="3" style="--c:var(--prata)" aria-label="Ver Moto"></a></li><li><a href="#cor-azul" data-ir="4" style="--c:var(--azul)" aria-label="Ver Poco"></a></li></ul>
+    </div>
+  </div>
+  <a class="modelo" href="#orcamento" data-servico="Comprar smartphone novo" data-nome="outro modelo" data-marca="" data-modelo=""><h3>Procura outro modelo?</h3><span class="d">Diga qual, novo ou seminovo.</span><span class="ir"><span class="so-ativo">Consultar</span><span class="so-pre">Ver quando abre</span><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+  <p class="mini rev-nota">Imagens e cores ilustrativas: não representam os aparelhos nem as cores de fábrica. Venda sujeita à disponibilidade. As marcas citadas pertencem aos seus fabricantes, e a Dark Smart não é loja oficial deles.</p>
 </section>
 
 <section class="confianca" aria-labelledby="t-conf">
@@ -181,7 +228,7 @@ if(c.modo==='ACTIVE'||p)d.classList.replace('pre','ativo');if(p)d.classList.add(
   <div class="lista-duvidas">
     <details name="duvidas"><summary><h3>Quanto custa o conserto?</h3></summary><p>Depende do modelo e do problema apresentado. <span class="so-ativo">Entre em contato para solicitar uma avaliação.</span><span class="so-pre">Quando o atendimento abrir, é só entrar em contato para solicitar uma avaliação.</span></p></details>
     <details name="duvidas"><summary><h3>Quanto tempo demora?</h3></summary><p>O prazo será informado de acordo com o diagnóstico e a disponibilidade das peças.</p></details>
-    <details name="duvidas"><summary><h3>Quanto custa um smartphone?</h3></summary><p>Depende do modelo, da memória e da disponibilidade. <span class="so-ativo">Consulte o valor antes de decidir.</span><span class="so-pre">Quando o atendimento abrir, é só consultar o valor.</span></p></details>
+    <details name="duvidas"><summary><h3>Quanto custa um smartphone?</h3></summary><p>Depende do modelo, da memória, da disponibilidade e se ele é novo ou seminovo. <span class="so-ativo">Consulte o valor antes de decidir.</span><span class="so-pre">Quando o atendimento abrir, é só consultar o valor.</span></p></details>
     <details name="duvidas"><summary><h3>Meu celular não liga. E agora?</h3></summary><p>Precisamos avaliar o aparelho para identificar a causa do problema.</p></details>
     <details name="duvidas"><summary><h3>Preciso aprovar o orçamento?</h3></summary><p>Sim. Nenhum reparo será iniciado sem sua autorização.</p></details>
   </div>
@@ -218,7 +265,7 @@ if(c.modo==='ACTIVE'||p)d.classList.replace('pre','ativo');if(p)d.classList.add(
       <div class="campo meio"><label for="f-marca">Marca do aparelho</label><input id="f-marca" name="marca" required maxlength="40" list="marcas" aria-describedby="e-marca"><p class="erro" id="e-marca" data-msg="Diga a marca do celular."></p></div>
       <datalist id="marcas"><option value="Apple"><option value="Samsung"><option value="Motorola"><option value="Xiaomi"><option value="Realme"><option value="LG"><option value="Asus"></datalist>
       <div class="campo meio"><label for="f-modelo">Modelo</label><input id="f-modelo" name="modelo" required maxlength="60" aria-describedby="e-modelo d-modelo"><p class="dica" id="d-modelo">Se não souber, escreva “não sei”.</p><p class="erro" id="e-modelo" data-msg="Diga o modelo ou escreva “não sei”."></p></div>
-      <div class="campo"><label for="f-problema">Do que você precisa?</label><select id="f-problema" name="problema" required aria-describedby="e-problema"><option value="">Escolha uma opção</option><option>Troca de tela</option><option>Troca de bateria</option><option>Conector de carga</option><option>Software e sistema</option><option>Diagnóstico e reparos</option><option>Acessórios</option><option>Comprar smartphone</option></select><p class="erro" id="e-problema" data-msg="Escolha uma opção."></p></div>
+      <div class="campo"><label for="f-problema">Do que você precisa?</label><select id="f-problema" name="problema" required aria-describedby="e-problema"><option value="">Escolha uma opção</option><option>Troca de tela</option><option>Troca de bateria</option><option>Conector de carga</option><option>Software e sistema</option><option>Diagnóstico e reparos</option><option>Acessórios</option><option>Comprar smartphone novo</option><option>Comprar smartphone seminovo</option></select><p class="erro" id="e-problema" data-msg="Escolha uma opção."></p></div>
       <div class="campo"><label for="f-desc">Breve descrição</label><textarea id="f-desc" name="descricao" rows="4" required maxlength="500" aria-describedby="e-desc"></textarea><p class="erro" id="e-desc" data-msg="Conte em poucas palavras o que você precisa."></p></div>
       <div class="envio">
         <button class="btn" type="submit" id="enviar">Enviar pelo WhatsApp <svg aria-hidden="true"><use href="#i-seta"/></svg></button>
