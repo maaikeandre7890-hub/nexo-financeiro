@@ -158,7 +158,11 @@
   $$('[data-servico]').forEach(a => a.addEventListener('click', () => {
     const s = a.dataset.servico;
     problema.value = s; limpar(problema);
-    escolhido.textContent = `Você escolheu: ${s}.`; escolhido.hidden = false;
+    // nos smartphones, a marca e o modelo tocados já entram no pedido
+    [['marca', a.dataset.marca], ['modelo', a.dataset.modelo]].forEach(([n, v]) => {
+      if (a.dataset.nome) { const c = form.elements[n]; c.value = v || ''; limpar(c); }
+    });
+    escolhido.textContent = `Você escolheu: ${a.dataset.nome || s}.`; escolhido.hidden = false;
   }));
 
   /* ---- formulário ---- */
@@ -182,8 +186,8 @@
     if (ruins.length) { estado.textContent = ruins.length === 1 ? 'Falta preencher um campo.' : `Faltam ${ruins.length} campos.`; ruins[0].focus(); return; }
     if (!temNumero) return;
     const v = n => form.elements[n].value.trim();
-    const texto = ['Olá, Dark Smart! Gostaria de solicitar um orçamento.', '',
-      `Nome: ${v('nome')}`, `Marca: ${v('marca')}`, `Modelo: ${v('modelo')}`, `Problema: ${v('problema')}`, `Descrição: ${v('descricao')}`].join('\n');
+    const texto = [`Olá, Dark Smart! ${v('problema') === 'Comprar smartphone' ? 'Quero consultar um smartphone.' : 'Gostaria de solicitar um orçamento.'}`, '',
+      `Nome: ${v('nome')}`, `Marca: ${v('marca')}`, `Modelo: ${v('modelo')}`, `Assunto: ${v('problema')}`, `Descrição: ${v('descricao')}`].join('\n');
     const a = document.createElement('a');
     a.href = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`; a.target = '_blank'; a.rel = 'noopener noreferrer';
     a.textContent = 'Toque aqui para abrir a conversa';
