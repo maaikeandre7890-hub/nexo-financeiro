@@ -436,3 +436,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
 
 @supports(height:100lvh){.tocando .palco{--sobra:calc(100lvh - 100dvh);height:100lvh}}
 .em-cena .topo{transition:none}
+
+/* ---------- atendente flutuante ---------- */
+.atende{position:fixed;z-index:15;right:clamp(10px,2vw,28px);bottom:calc(clamp(10px,2vw,24px) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:2px;color:var(--preto);transition:transform .5s var(--curva),opacity .3s,visibility .3s}
+.atende-boneco{position:relative;display:block;width:88px;height:88px;animation:flutua 5s ease-in-out infinite;filter:drop-shadow(0 10px 12px rgba(0,0,0,.38))}
+.atende-boneco img,.atende-boneco canvas{position:absolute;inset:0;width:100%;height:100%}
+.atende-boneco.vivo img{visibility:hidden}
+.atende-boneco::before{content:"";position:absolute;inset:16px 22px 18px 12px;border-radius:42%;background:#1FB35A;animation:pulsa 3.2s ease-out infinite}
+.atende-txt{display:grid;padding:9px 16px 10px;border-radius:16px 16px 4px 16px;background:#fff;font-size:14px;line-height:1.25;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.28);transform-origin:100% 60%;transition:transform .45s var(--curva),opacity .25s}
+.atende-txt b{font-weight:700;font-size:15px}
+.atende.quieto .atende-txt{transform:scale(.6) translateX(24px);opacity:0;pointer-events:none}
+.atende:is(:hover,:focus-visible) .atende-txt{transform:none;opacity:1}
+.atende:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:20px}
+.atende.some{opacity:0;visibility:hidden;transform:translateY(30px)}
+@keyframes flutua{50%{transform:translateY(-9px)}}
+@keyframes pulsa{0%{transform:scale(.9);opacity:.55}70%,100%{transform:scale(1.55);opacity:0}}
+@media(max-width:899px){.atende-boneco{width:78px;height:78px}.em-cena .atende{transform:translateY(-82px)}.em-cena .atende.some{transform:translateY(-52px)}}
+@media(max-width:359px){.atende-boneco{width:62px;height:62px}}
+@media(min-width:900px){.atende-boneco{width:104px;height:104px}.atende.alto,.em-cena .atende{transform:translateY(-96px)}}
+@media(prefers-reduced-motion:reduce){.atende-boneco,.atende-boneco::before{animation:none}.atende-boneco::before{opacity:0}}
+@media print{.atende{display:none}}

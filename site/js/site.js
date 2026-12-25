@@ -318,4 +318,40 @@
     estado.replaceChildren('Sua mensagem está pronta. Se o WhatsApp não abriu: ', a, '.');
     a.click();
   });
+
+  /* ---- atendente flutuante: Instagram por enquanto; com o número na configuração, vira WhatsApp sozinho ---- */
+  const atende = $('#atende');
+  if (atende) {
+    if (temNumero) {
+      atende.href = `https://wa.me/${numero}?text=${encodeURIComponent('Olá, Dark Smart! Vim pelo site e quero falar com vocês.')}`;
+      $('[data-atende-canal]').textContent = 'pelo WhatsApp';
+    }
+    // o convite aparece no começo e se recolhe ao rolar; volta quando a pessoa para por alguns segundos
+    let volta = 0, yAnt = scrollY;
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - yAnt) < 40) return; yAnt = scrollY;
+      atende.classList.add('quieto'); clearTimeout(volta);
+      if (scrollY < 200) volta = setTimeout(() => atende.classList.remove('quieto'), 600);
+    }, { passive: true });
+    // sai da frente do pedido de orçamento, do rodapé e do menu aberto
+    const tapa = new Set(), ver = () => atende.classList.toggle('some', tapa.size > 0 || topo.classList.contains('aberto'));
+    const olho = new IntersectionObserver(l => { l.forEach(x => x.isIntersecting ? tapa.add(x.target) : tapa.delete(x.target)); ver(); }, { rootMargin: '0px 0px -35% 0px' });
+    ['#orcamento', '.rodape'].forEach(q => { const e = $(q); if (e) olho.observe(e); });
+    const acess = $('.srv-acess');
+    if (acess) new IntersectionObserver(l => atende.classList.toggle('alto', l[l.length - 1].isIntersecting), { rootMargin: '-60% 0px 0px 0px' }).observe(acess);
+    new MutationObserver(ver).observe(topo, { attributes: true, attributeFilter: ['class'] });
+    // giro lento em 3D
+    if (!calmo.matches) {
+      const cv = $('canvas', atende), cx = cv.getContext('2d'), folha = new Image(), N = 72, LADO = 228; let ult = -1;
+      const viver = agora => {
+        const n = Math.floor(agora / 1000 * 11) % N;
+        if (n !== ult && !document.hidden && !atende.classList.contains('some')) {
+          cx.clearRect(0, 0, LADO, LADO); cx.drawImage(folha, (n % 9) * LADO, Math.floor(n / 9) * LADO, LADO, LADO, 0, 0, LADO, LADO); ult = n;
+        }
+        requestAnimationFrame(viver);
+      };
+      const nascer = async () => { folha.src = 'assets/atendente-giro.webp'; try { await folha.decode(); $('.atende-boneco', atende).classList.add('vivo'); requestAnimationFrame(viver); } catch (e) { /* fica a imagem parada */ } };
+      if (document.readyState === 'complete') nascer(); else addEventListener('load', nascer);
+    }
+  }
 })();
