@@ -108,7 +108,7 @@
     cenas.forEach((s, i) => {
       const alvo = alvos[i];
       if (alvo === null) { s.v = null; return; }
-      s.v = andar(s.v === null ? (sobeOuDesce > 0 ? 0 : 1) : s.v, alvo, dt, s === acess ? RITMO * 1.7 : RITMO);
+      s.v = andar(s.v === null ? (sobeOuDesce > 0 ? 0 : 1) : s.v, alvo, dt, s === acess ? RITMO * 1.3 : RITMO);
       if (s.v !== alvo) falta = true;
       pintar(s, s.v, s.v === alvo);
     });
