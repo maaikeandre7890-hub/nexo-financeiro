@@ -50,14 +50,16 @@
   // acessórios: primeiro as capinhas abrem, depois entram os outros itens flutuando (quadros soltos)
   const EXTRA = 28, CORTE = .40, extras = [], acess = cenas.find(s => s.nome === 'capinhas');
   const celPreso = () => estreito.matches && matchMedia('(orientation:portrait) and (min-height:600px)').matches;
-  const pintarExtra = v => {
-    let i = Math.round((v - CORTE) / (1 - CORTE) * (EXTRA - 1));
-    while (i > 0 && !extras[i]) i--;
-    if (!extras[i] || acess.quadro === 'e' + i) return;
+  const pintarExtra = (v, parado) => {
+    let [i, f] = partir((v - CORTE) / (1 - CORTE), EXTRA, parado);
+    while (i > 0 && !extras[i]) { i--; f = 0; }
+    if (!extras[i + 1]) f = 0;
+    if (!extras[i] || acess.quadro === 'e' + (i + f)) return;
     const { ctx, c } = acess, W = c.width, H = c.height;
     // fundo transparente: a cor vem da seção; no celular a cena recua para o conjunto caber
-    const u = limite(i / 9), z = estreito.matches ? 1 - .25 * u * u * (3 - 2 * u) : 1;
+    const u = limite((i + f) / 9), z = estreito.matches ? 1 - .25 * u * u * (3 - 2 * u) : 1;
     ctx.clearRect(0, 0, W, H); ctx.drawImage(extras[i], (W - W * z) / 2, (H - H * z) * .62, W * z, H * z);
+    if (f) { ctx.globalAlpha = f; ctx.drawImage(extras[i + 1], (W - W * z) / 2, (H - H * z) * .62, W * z, H * z); ctx.globalAlpha = 1; }
     if (estreito.matches) {
       // some com as bordas da cena para a sombra não terminar em linha reta
       const y = (H - H * z) * .62, a = H * z;
@@ -68,8 +70,20 @@
       });
       ctx.globalCompositeOperation = 'source-over';
     }
-    acess.quadro = 'e' + i;
+    acess.quadro = 'e' + (i + f);
   };
+  /* ritmo único do site: RITMO = segundos que uma cena inteira leva, no mínimo, por mais rápido que se role */
+  const RITMO = 2.6;
+  const andar = (v, alvo, dt, dur) => {
+    const d = alvo - v;
+    if (Math.abs(d) < .0015) return alvo;
+    return v + Math.sign(d) * Math.min(Math.abs(d) * (1 - Math.exp(-dt * 5)), dt / dur);
+  };
+  // entre um quadro e o seguinte há uma passagem curta, para o movimento lento não dar soquinho
+  // parou de rolar: firma no quadro mais próximo, sempre nítido
+  const partir = (v, total, parado) => { const q = v * (total - 1); if (parado) return [Math.round(q), 0]; const n = Math.min(total - 1, Math.floor(q)), f = limite((q - n - .37) / .26); return [n, n < total - 1 ? Math.round(f * 6) / 6 : 0]; };
+  let sobeOuDesce = 1, ultimaRolagem = scrollY;
+  addEventListener('scroll', () => { if (scrollY !== ultimaRolagem) sobeOuDesce = scrollY > ultimaRolagem ? 1 : -1; ultimaRolagem = scrollY; }, { passive: true });
   const medir = (s, h) => {
     if (s === acess && celPreso()) {
       const r = s.bloco.getBoundingClientRect(), fim = r.height - s.foto.offsetHeight - 250;
@@ -83,34 +97,36 @@
     }
     const r = s.foto.getBoundingClientRect();
     if (r.bottom < 0 || r.top > h * 1.2) return null;
-    const ini = h * (estreito.matches ? .74 : .82), fim = estreito.matches ? h * .1 : Math.min(h * .36 - r.height / 2, h * .06);
+    const ini = h * (estreito.matches ? .74 : .82), fim = estreito.matches ? h * .02 : Math.min(h * .36 - r.height / 2, h * .06);
     return limite((ini - r.top) / (ini - fim));
   };
-  const pintar = (s, v) => {
+  const pintar = (s, v, parado = true) => {
     if (s.nome === 'bancada') s.foto.style.setProperty('--abre', limite(v * 2.6).toFixed(3));
     if (s.nome === 'macro') passosConf.forEach((li, i) => li.classList.toggle('feito', v > .12 + i * .22));
     if (!s.folha) return;
-    if (s === acess) { if (v > CORTE && extras[0]) { s.foto.style.setProperty('--vai', limite((v - CORTE) / .2).toFixed(3)); return pintarExtra(v); } s.foto.style.setProperty('--vai', 0); v = limite(v / CORTE); }
-    const n = Math.round(v * (Q - 1));
-    if (n === s.quadro) return;
+    if (s === acess) { if (v > CORTE && extras[0]) { s.foto.style.setProperty('--vai', limite((v - CORTE) / .2).toFixed(3)); return pintarExtra(v, parado); } s.foto.style.setProperty('--vai', 0); v = limite(v / CORTE); }
+    const [n, f] = partir(v, Q, parado), chave = n + f;
+    if (chave === s.quadro) return;
     const w = s.folha.naturalWidth / COL, a = s.folha.naturalHeight / LIN;
-    if (s === acess) s.ctx.clearRect(0, 0, s.c.width, s.c.height);
-    s.ctx.drawImage(s.folha, (n % COL) * w + .5, Math.floor(n / COL) * a + .5, w - 1, a - 1, 0, 0, s.c.width, s.c.height);
-    s.quadro = n;
+    const por = (k, op) => { s.ctx.globalAlpha = op; s.ctx.drawImage(s.folha, (k % COL) * w + .5, Math.floor(k / COL) * a + .5, w - 1, a - 1, 0, 0, s.c.width, s.c.height); };
+    por(n, 1); if (f) por(n + 1, f); s.ctx.globalAlpha = 1;
+    s.quadro = chave;
   };
   let filmando = false;
-  const filmar = () => {
+  let antes = 0;
+  const filmar = agora => {
+    const dt = Math.min(.05, Math.max(.001, (agora - antes) / 1000)); antes = agora;
     let falta = false; const h = innerHeight, alvos = cenas.map(s => medir(s, h));
     cenas.forEach((s, i) => {
       const alvo = alvos[i];
       if (alvo === null) { s.v = null; return; }
-      s.v = s.v === null ? alvo : s.v + (alvo - s.v) * .2;
-      if (Math.abs(alvo - s.v) < .002) s.v = alvo; else falta = true;
-      pintar(s, s.v);
+      s.v = andar(s.v === null ? (sobeOuDesce > 0 ? 0 : 1) : s.v, alvo, dt, s === acess ? RITMO * 2 : RITMO);
+      if (s.v !== alvo) falta = true;
+      pintar(s, s.v, s.v === alvo);
     });
     if (falta) requestAnimationFrame(filmar); else filmando = false;
   };
-  const rodarCenas = () => { if (!filmando) { filmando = true; requestAnimationFrame(filmar); } };
+  const rodarCenas = () => { if (!filmando) { filmando = true; antes = performance.now(); requestAnimationFrame(filmar); } };
   const pararCenas = () => cenas.forEach(s => { const img = $('img', s.foto); if (img.dataset.parada && !cfg.logoSimbolo) img.src = img.dataset.parada; });
 
   const carregarCenas = async () => {
@@ -143,32 +159,34 @@
   const TOTAL = 21, quadros = [];
   let alvo = 0, atual = 0, desenhado = -1, rodando = false;
 
-  const desenhar = i => {
-    const q = quadros[i];
-    if (!q || i === desenhado) return;
-    ctx.drawImage(q, 0, 0, tela.width, tela.height); desenhado = i;
+  const desenhar = (v, parado = true) => {
+    const [n, f] = partir(v, TOTAL, parado);
+    if (!quadros[n] || n + f === desenhado) return;
+    ctx.drawImage(quadros[n], 0, 0, tela.width, tela.height);
+    if (f) { ctx.globalAlpha = f; ctx.drawImage(quadros[n + 1], 0, 0, tela.width, tela.height); ctx.globalAlpha = 1; }
+    desenhado = n + f;
   };
   const progresso = () => {
     let p;
     if (estreito.matches) {
       const c = palco.getBoundingClientRect();
-      p = (innerHeight * .52 - c.top) / (innerHeight * .5);
+      p = (innerHeight * .52 - c.top) / (innerHeight * .66);
     } else {
       p = scrollY / Math.max(1, (hero.offsetHeight - innerHeight) * .82);
     }
     return Math.min(1, Math.max(0, p));
   };
-  const passo = () => {
-    atual += (alvo - atual) * .2;
-    if (Math.abs(alvo - atual) < .002) atual = alvo;
-    desenhar(Math.round(atual * (TOTAL - 1)));
+  let antesHero = 0;
+  const passo = agora => {
+    atual = andar(atual, alvo, Math.min(.05, Math.max(.001, (agora - antesHero) / 1000)), RITMO); antesHero = agora;
+    desenhar(atual, atual === alvo);
     if (atual !== alvo) requestAnimationFrame(passo); else rodando = false;
   };
   const rolar = () => {
     topo.classList.toggle('rolou', scrollY > 24);
     if (quadros.length !== TOTAL || calmo.matches) return;
     alvo = progresso();
-    if (!rodando && alvo !== atual) { rodando = true; requestAnimationFrame(passo); }
+    if (!rodando && alvo !== atual) { rodando = true; antesHero = performance.now(); requestAnimationFrame(passo); }
   };
   addEventListener('scroll', rolar, { passive: true });
   addEventListener('resize', rolar);
@@ -230,16 +248,18 @@
       while (q > 0 && !folhas[q]) q--;
       if (folhas[q] && q !== visto) { cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(folhas[q], 0, 0, cv.width, cv.height); visto = q; }
     };
-    const girar = () => {
-      const alvo = lerPos(); pos = pos === null ? alvo : pos + (alvo - pos) * .16;
-      if (Math.abs(alvo - pos) < .002) pos = alvo;
+    let antesShow = 0;
+    const girar = agora => {
+      const alvo = lerPos(), dt = Math.min(.05, Math.max(.001, (agora - antesShow) / 1000)), r = show.getBoundingClientRect(); antesShow = agora;
+      // preso na tela segue o ritmo; quando a seção está indo embora, alcança a rolagem
+      pos = pos === null ? alvo : andar(pos, alvo, dt, r.top <= 0 && r.bottom >= innerHeight ? RITMO * .6 : .25);
       pintarShow(pos);
       if (pos !== alvo) requestAnimationFrame(girar); else girando = false;
     };
     const rolarShow = () => {
       const r = show.getBoundingClientRect();
       if (r.top > innerHeight * 1.2 || r.bottom < -innerHeight * .2) { if (raiz.classList.contains('em-cena')) pintarShow(r.top > 0 ? -.6 : 4.6); pos = null; return; }
-      if (!girando) { girando = true; requestAnimationFrame(girar); }
+      if (!girando) { girando = true; antesShow = performance.now(); requestAnimationFrame(girar); }
     };
     addEventListener('scroll', rolarShow, { passive: true }); addEventListener('resize', rolarShow);
     bolas.forEach((a, k) => a.addEventListener('click', e => {
