@@ -301,7 +301,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
   .js .srv-tela{height:240vh;align-items:start}
   .js .srv-tela .foto{position:sticky;top:max(80px,calc(50vh - 22vw))}
   .js .srv-tela .srv-txt{position:sticky;top:46vh}
-  .js .srv-acess{height:305vh}
+  .js .srv-acess{height:215vh}
   .js .srv-acess .foto{position:sticky;top:64px;height:calc(100vh - 64px)}
   .js .srv-acess .srv-txt{position:sticky;inset:auto;top:calc(100vh - 170px);margin:-170px var(--m) 0;height:130px}
   .js .confianca{height:230vh;align-items:start}
@@ -311,7 +311,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
 }
 /* no celular em pé, a foto dos acessórios também fica presa enquanto as peças entram */
 @media(max-width:899px) and (orientation:portrait) and (min-height:600px) and (prefers-reduced-motion:no-preference){
-  .js .srv-acess{height:calc(100vw + 250px + 118vh)}
+  .js .srv-acess{height:calc(100vw + 250px + 62vh)}
   .js .srv-acess .foto{position:sticky;top:84px;margin-bottom:250px;max-height:calc(100svh - 304px);width:100%}
   .js .srv-acess .srv-txt{position:sticky!important;inset:auto;top:calc(84px + min(100vw,100svh - 304px));margin-top:-250px;height:250px}
   .js .srv-acess .foto canvas{object-position:50% 50%}
@@ -428,7 +428,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
 .atende-txt{display:grid;padding:9px 16px 10px;border-radius:16px 16px 4px 16px;background:#fff;font-size:14px;line-height:1.25;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.28);transform-origin:100% 60%;transition:transform .45s var(--curva),opacity .25s}
 .atende-txt b{font-weight:700;font-size:15px}
 .atende.quieto .atende-txt{transform:scale(.6) translateX(24px);opacity:0;pointer-events:none}
-.atende:is(:hover,:focus-visible) .atende-txt{transform:none;opacity:1}
+.atende:focus-visible .atende-txt{transform:none;opacity:1}
+@media(hover:hover) and (pointer:fine){.atende:hover .atende-txt{transform:none;opacity:1}}
 .atende:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:20px}
 .atende.some{opacity:0;visibility:hidden;transform:translateY(30px)}
 @keyframes flutua{50%{transform:translateY(-9px)}}

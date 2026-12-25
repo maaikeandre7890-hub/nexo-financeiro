@@ -45,9 +45,9 @@
     return { nome, c, foto, ctx: c.getContext('2d'), bloco: fixas[nome] ? $(fixas[nome]) : null, folha: null, v: null, quadro: -1 };
   });
   // acessórios: quadros soltos com fundo transparente, uma versão para celular (m) e outra para computador (g)
-  const EXTRA = 26, extras = [], acess = cenas.find(s => s.nome === 'acessorios');
-  const pastaAcess = () => `assets/acessorios/${estreito.matches ? 'm' : 'g'}/`;
-  if (acess) $('img', acess.foto).dataset.parada = pastaAcess() + '25.webp';
+  const EXTRA = 37, extras = [], acess = cenas.find(s => s.nome === 'acessorios');
+  const pastaAcess = () => `assets/kit/${estreito.matches ? 'm' : 'g'}/`;
+  if (acess) $('img', acess.foto).dataset.parada = pastaAcess() + '36.webp';
   const celPreso = () => estreito.matches && matchMedia('(orientation:portrait) and (min-height:600px)').matches;
   const pintarExtra = (v, parado) => {
     let [i, f] = partir(v, EXTRA, parado);
@@ -62,10 +62,10 @@
   };
   /* ritmo único do site: RITMO = segundos que uma cena inteira leva, no mínimo, por mais rápido que se role */
   const RITMO = 1.25;
-  const andar = (v, alvo, dt, dur) => {
+  const andar = (v, alvo, dt, dur, pega = 8) => {
     const d = alvo - v;
     if (Math.abs(d) < .0015) return alvo;
-    return v + Math.sign(d) * Math.min(Math.abs(d) * (1 - Math.exp(-dt * 8)), dt / dur);
+    return v + Math.sign(d) * Math.min(Math.abs(d) * (1 - Math.exp(-dt * pega)), dt / dur);
   };
   // entre um quadro e o seguinte há uma passagem curta, para o movimento lento não dar soquinho
   // parou de rolar: firma no quadro mais próximo, sempre nítido
@@ -76,7 +76,13 @@
     if (s === acess && celPreso()) {
       const r = s.bloco.getBoundingClientRect(), fim = r.height - s.foto.offsetHeight - 250;
       if (r.bottom < 0 || r.top > h * 1.2) return null;
-      return limite((h * .55 - r.top) / (fim + h * .55 - 84));
+      return limite((h * .74 - r.top) / (fim * .82 + h * .74 - 84));
+    }
+    if (s === acess && !estreito.matches) {
+      // começa enquanto a seção ainda está subindo e termina antes de ela soltar
+      const r = s.bloco.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > h * 1.2) return null;
+      return limite((h * .60 - r.top) / (h * .60 + (r.height - h) * .84));
     }
     if (s.bloco && !estreito.matches) {
       const r = s.bloco.getBoundingClientRect();
@@ -108,7 +114,7 @@
     cenas.forEach((s, i) => {
       const alvo = alvos[i];
       if (alvo === null) { s.v = null; return; }
-      s.v = andar(s.v === null ? (sobeOuDesce > 0 ? 0 : 1) : s.v, alvo, dt, s === acess ? RITMO * 1.3 : RITMO);
+      s.v = andar(s.v === null ? (sobeOuDesce > 0 ? 0 : 1) : s.v, alvo, dt, s === acess ? RITMO * .85 : RITMO, s === acess ? 16 : 8);
       if (s.v !== alvo) falta = true;
       pintar(s, s.v, s.v === alvo);
     });
