@@ -39,35 +39,26 @@
   const limite = v => Math.min(1, Math.max(0, v));
   const passosConf = $$('.conf-texto li');
   // cenas que ficam paradas na tela no computador medem o progresso pelo bloco que as segura
-  const fixas = { tela: '.srv-tela', capinhas: '.srv-acess', macro: '.confianca' };
+  const fixas = { tela: '.srv-tela', acessorios: '.srv-acess', macro: '.confianca' };
   const cenas = $$('canvas[data-seq]').map(c => {
     const nome = c.dataset.seq, foto = c.closest('.foto');
     return { nome, c, foto, ctx: c.getContext('2d'), bloco: fixas[nome] ? $(fixas[nome]) : null, folha: null, v: null, quadro: -1 };
   });
-  // acessórios: primeiro as capinhas abrem, depois entram os outros itens flutuando (quadros soltos)
-  const EXTRA = 28, CORTE = .40, extras = [], acess = cenas.find(s => s.nome === 'capinhas');
+  // acessórios: quadros soltos com fundo transparente, uma versão para celular (m) e outra para computador (g)
+  const EXTRA = 26, extras = [], acess = cenas.find(s => s.nome === 'acessorios');
+  const pastaAcess = () => `assets/acessorios/${estreito.matches ? 'm' : 'g'}/`;
+  if (acess) $('img', acess.foto).dataset.parada = pastaAcess() + '25.webp';
   const celPreso = () => estreito.matches && matchMedia('(orientation:portrait) and (min-height:600px)').matches;
   const pintarExtra = (v, parado) => {
-    let [i, f] = partir((v - CORTE) / (1 - CORTE), EXTRA, parado);
+    let [i, f] = partir(v, EXTRA, parado);
     while (i > 0 && !extras[i]) { i--; f = 0; }
     if (!extras[i + 1]) f = 0;
+    if (f === 1) { i++; f = 0; }
     if (!extras[i] || acess.quadro === 'e' + (i + f)) return;
-    const { ctx, c } = acess, W = c.width, H = c.height;
-    // fundo transparente: a cor vem da seção; no celular a cena recua para o conjunto caber
-    const u = limite((i + f) / 9), z = 1 - (estreito.matches ? .25 : .15) * u * u * (3 - 2 * u), sob = estreito.matches ? .62 : .12;
-    ctx.clearRect(0, 0, W, H); ctx.drawImage(extras[i], (W - W * z) / 2, (H - H * z) * sob, W * z, H * z);
-    if (f) { ctx.globalAlpha = f; ctx.drawImage(extras[i + 1], (W - W * z) / 2, (H - H * z) * sob, W * z, H * z); ctx.globalAlpha = 1; }
-    if (estreito.matches) {
-      // some com as bordas da cena para a sombra não terminar em linha reta
-      const y = (H - H * z) * sob, a = H * z;
-      ctx.globalCompositeOperation = 'destination-out';
-      [[y, y + a * .07 * u + 1], [y + a, y + a * .70]].forEach(([de, ate]) => {
-        const g = ctx.createLinearGradient(0, de, 0, ate); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g; ctx.fillRect(0, Math.min(de, ate), W, Math.abs(ate - de) + 1);
-      });
-      ctx.globalCompositeOperation = 'source-over';
-    }
-    acess.quadro = 'e' + (i + f);
+    const { ctx, c } = acess, por = (n, op) => { ctx.globalAlpha = op; ctx.drawImage(extras[n], 0, 0, c.width, c.height); };
+    ctx.clearRect(0, 0, c.width, c.height); por(i, 1 - f);
+    if (f) { ctx.globalCompositeOperation = 'lighter'; por(i + 1, f); ctx.globalCompositeOperation = 'source-over'; }
+    ctx.globalAlpha = 1; acess.quadro = 'e' + (i + f);
   };
   /* ritmo único do site: RITMO = segundos que uma cena inteira leva, no mínimo, por mais rápido que se role */
   const RITMO = 1.25;
@@ -101,7 +92,7 @@
     if (s.nome === 'bancada') s.foto.style.setProperty('--abre', limite(v * 2.6).toFixed(3));
     if (s.nome === 'macro') passosConf.forEach((li, i) => li.classList.toggle('feito', v > .12 + i * .22));
     if (!s.folha) return;
-    if (s === acess) { if (v > CORTE && extras[0]) { s.foto.style.setProperty('--vai', limite((v - CORTE) / .2).toFixed(3)); return pintarExtra(v, parado); } s.foto.style.setProperty('--vai', 0); v = limite(v / CORTE); }
+    if (s === acess) return pintarExtra(v, parado);
     const [n, f] = partir(v, Q, parado), chave = n + f;
     if (chave === s.quadro) return;
     const w = s.folha.naturalWidth / COL, a = s.folha.naturalHeight / LIN;
@@ -130,17 +121,18 @@
     // baixa na ordem em que aparecem, uma atrás da outra, para nunca deixar foto vazia
     cenas.forEach(s => { $('img', s.foto).loading = 'eager'; });
     for (const s of cenas) {
-      const img = new Image(); img.src = `assets/seq/${s.nome}-${estreito.matches ? 'm' : 'g'}.webp`;
+      const img = new Image(); img.src = s === acess ? pastaAcess() + '00.webp' : `assets/seq/${s.nome}-${estreito.matches ? 'm' : 'g'}.webp`;
       try { await img.decode(); } catch (e) { continue; }
-      if (estreito.matches) { s.c.width = Math.round(img.naturalWidth / COL); s.c.height = Math.round(img.naturalHeight / LIN); }
+      if (s === acess) { extras[0] = img; s.c.width = img.naturalWidth; s.c.height = img.naturalHeight; }
+      else if (estreito.matches) { s.c.width = Math.round(img.naturalWidth / COL); s.c.height = Math.round(img.naturalHeight / LIN); }
       s.folha = img; s.quadro = -1;
       const v = medir(s, innerHeight); pintar(s, v === null ? 0 : v); s.foto.classList.add('pronta');
     }
   };
   if (acess && !calmo.matches) new IntersectionObserver(async (e, o) => {
     if (!e.some(x => x.isIntersecting)) return; o.disconnect();
-    const fila = [...Array(EXTRA).keys()].sort((a, b) => (a % 4 > 0) - (b % 4 > 0) || a - b), pasta = estreito.matches ? 'm' : 'g';
-    const baixar = async () => { while (fila.length) { const i = fila.shift(), m = new Image(); m.src = `assets/familia/${pasta}/${String(i).padStart(2, '0')}.webp`; try { await m.decode(); extras[i] = m; rodarCenas(); } catch (x) { /* fica o quadro anterior */ } } };
+    const fila = [...Array(EXTRA).keys()].sort((a, b) => (a % 4 > 0) - (b % 4 > 0) || a - b), pasta = pastaAcess();
+    const baixar = async () => { while (fila.length) { const i = fila.shift(), m = new Image(); m.src = `${pasta}${String(i).padStart(2, '0')}.webp`; try { await m.decode(); extras[i] = m; rodarCenas(); } catch (x) { /* fica o quadro anterior */ } } };
     await Promise.all([baixar(), baixar(), baixar()]);
   }, { rootMargin: '250% 0px' }).observe(acess.bloco);
   if (calmo.matches) pararCenas();

@@ -194,7 +194,7 @@ h3{font-weight:600;letter-spacing:-.02em;line-height:1.2}
 /* acessórios em cores: fundo laranja vivo, texto preto */
 .srv-acess{background:#F46B1A;color:var(--preto)}
 .srv-acess .foto.pronta img{visibility:hidden}
-.srv-acess .foto::after{inset:68% 0 0;background:linear-gradient(rgba(244,107,26,0),#F46B1A 58%)}
+.srv-acess .foto::after{inset:84% 0 0;background:linear-gradient(rgba(244,107,26,0),#F46B1A 58%)}
 .srv-acess .srv-txt .d{color:var(--preto)}
 .srv-acess .ir{border-color:rgba(8,8,8,.4)}
 .srv-acess .ir svg{color:var(--preto);filter:none}
@@ -314,7 +314,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
   .js .srv-acess{height:calc(100vw + 250px + 150vh)}
   .js .srv-acess .foto{position:sticky;top:84px;margin-bottom:250px;max-height:calc(100svh - 304px);width:100%}
   .js .srv-acess .srv-txt{position:sticky!important;inset:auto;top:calc(84px + min(100vw,100svh - 304px));margin-top:-250px;height:250px}
-  .js .srv-acess .foto canvas{object-position:calc(36% + var(--vai,0)*14%) 50%}
+  .js .srv-acess .foto canvas{object-position:50% 50%}
 }
 /* ---------- celular e tablet */
 @media(max-width:899px){
@@ -362,7 +362,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
   .srv-soft{grid-template-columns:52fr 48fr}.srv-soft .foto{order:2}.srv-soft .srv-txt{padding:0 20px 0 var(--m)}
   .srv h3{font-size:27px}
   .srv-acess .foto{height:auto;aspect-ratio:1/1!important}
-  .srv-acess .foto :is(img,canvas){object-position:36% 50%}
+  .srv-acess .foto :is(img,canvas){object-position:50% 50%}
   .srv-acess .foto::after{display:none}
   .srv-acess .srv-txt{position:static;display:block}
   .srv-acess h3{font-size:38px}
