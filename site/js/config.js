@@ -18,7 +18,6 @@ window.DARK_SMART = {
   // Logo oficial. Coloque os arquivos na pasta "assets" e escreva o caminho.
   // Enquanto estiver vazio, aparece o nome escrito em texto.
   logoHorizontal: "",   // exemplo: "assets/logo.svg"
-  logoSimbolo: "",      // exemplo: "assets/simbolo-ds.svg" (monograma DS)
 
   // Permite ver o modo ACTIVE antes da hora, abrindo o site com #previa no fim.
   permitirPrevia: true

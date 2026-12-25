@@ -17,10 +17,6 @@
     const alvo = $('[data-logo]'), img = new Image();
     img.alt = ''; img.onload = () => alvo.replaceChildren(img); img.src = cfg.logoHorizontal;
   }
-  if (cfg.logoSimbolo) {
-    const img = $('[data-simbolo]');
-    img.removeAttribute('srcset'); img.src = cfg.logoSimbolo; img.parentElement.classList.add('oficial');
-  }
 
   addEventListener('hashchange', () => { if (location.hash === '#previa' && cfg.permitirPrevia) location.reload(); });
 
@@ -43,7 +39,7 @@
   const limite = v => Math.min(1, Math.max(0, v));
   const passosConf = $$('.conf-texto li');
   // cenas que ficam paradas na tela no computador medem o progresso pelo bloco que as segura
-  const fixas = { tela: '.srv-tela', capinhas: '.srv-acess', macro: '.confianca', monograma: '.fim' };
+  const fixas = { tela: '.srv-tela', capinhas: '.srv-acess', macro: '.confianca' };
   const cenas = $$('canvas[data-seq]').map(c => {
     const nome = c.dataset.seq, foto = c.closest('.foto');
     return { nome, c, foto, ctx: c.getContext('2d'), bloco: fixas[nome] ? $(fixas[nome]) : null, folha: null, v: null, quadro: -1 };
@@ -128,7 +124,7 @@
     if (falta) requestAnimationFrame(filmar); else filmando = false;
   };
   const rodarCenas = () => { if (!filmando) { filmando = true; antes = performance.now(); requestAnimationFrame(filmar); } };
-  const pararCenas = () => cenas.forEach(s => { const img = $('img', s.foto); if (img.dataset.parada && !cfg.logoSimbolo) img.src = img.dataset.parada; });
+  const pararCenas = () => cenas.forEach(s => { const img = $('img', s.foto); if (img.dataset.parada) img.src = img.dataset.parada; });
 
   const carregarCenas = async () => {
     // baixa na ordem em que aparecem, uma atrás da outra, para nunca deixar foto vazia
