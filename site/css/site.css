@@ -149,7 +149,7 @@ h3{font-weight:600;letter-spacing:-.02em;line-height:1.2}
 @media(hover:hover){.btn-cor:not([disabled]):hover{background:var(--grafite);color:#fff}.btn-cor.vazado:not([disabled]):hover{background:rgba(8,8,8,.9);color:#fff;box-shadow:none}}
 .aparelho,.paleta,.palco-luz{display:none}
 .tocando .show{height:680vh}
-.tocando .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--cena,var(--preto))}
+.tocando .palco{--sobra:0px;position:sticky;top:0;height:100vh;overflow:hidden;background:var(--cena,var(--preto))}
 .tocando .palco-luz{display:block;position:absolute;inset:0;opacity:var(--luz,0);background:radial-gradient(46% 56% at 50% 44%,rgba(255,255,255,.30),transparent),linear-gradient(transparent 52%,rgba(0,0,0,.34))}
 .tocando .cor{position:absolute;inset:0;padding:0;background:none;visibility:hidden;transition:visibility 0s .22s,color .3s}
 .tocando .cor.viva{visibility:visible;transition:visibility 0s}
@@ -391,11 +391,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
   .tocando .cor:is([data-cor=vermelho],[data-cor=laranja]) h3{font-size:min(20.5vw,11svh)}
   .tocando .cor h3 span:not(.lido){display:inline-block;justify-self:auto}
   .tocando .cor:is([data-cor=vermelho],[data-cor=laranja]) h3 span:not(.lido){display:block}
-  .tocando .aparelho{top:52.5%;height:min(58svh,calc(100vw*760/600))}
-  .tocando .cor-info{grid-template-columns:1fr;bottom:22px;gap:2px}
+  .tocando .aparelho{top:calc((100% - var(--sobra))*.525);height:min(58svh,calc(100vw*760/600))}
+  .tocando .cor-info{grid-template-columns:1fr;bottom:calc(22px + var(--sobra));gap:2px}
   .tocando .cor-acao{grid-column:1;grid-row:auto;margin-top:12px}
   .cor-acao .btn{flex:1;padding:0 12px;font-size:15px;white-space:nowrap}
-  .tocando .paleta{right:6px;top:51%}
+  .tocando .paleta{right:6px;top:calc((100% - var(--sobra))*.51)}
   .paleta a::before{width:13px;height:13px}
   .em-cena .topo.aberto .nav .nav-extra{color:#fff}
   .confianca{display:block;margin-top:0}
@@ -417,9 +417,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
   .fim-texto p{margin:16px 0 24px}
   .rodape{grid-template-columns:1fr;gap:24px}
 }
-@media(max-width:899px) and (max-height:720px){.tocando .aparelho{height:48svh;top:53%}.tocando .cor h3{padding-top:74px;font-size:min(27vw,14svh)}.tocando .cor:is([data-cor=vermelho],[data-cor=laranja]) h3{font-size:min(18vw,10svh)}.tocando .cor-info{bottom:14px}.cor-estado{font-size:19px}.cor-sub{font-size:16px}}
+@media(max-width:899px) and (max-height:720px){.tocando .aparelho{height:48svh;top:calc((100% - var(--sobra))*.53)}.tocando .cor h3{padding-top:74px;font-size:min(27vw,14svh)}.tocando .cor:is([data-cor=vermelho],[data-cor=laranja]) h3{font-size:min(18vw,10svh)}.tocando .cor-info{bottom:calc(14px + var(--sobra))}.cor-estado{font-size:19px}.cor-sub{font-size:16px}}
 @media(max-width:359px){.cor-acao{gap:8px}.cor-acao .btn{padding:0 6px;font-size:13.5px}}
-@media(max-width:899px) and (max-height:480px){.tocando .cor h3{font-size:20vh!important;padding-top:70px;text-align:left;padding-left:var(--m)}.tocando .aparelho{height:84vh;top:54%}.tocando .paleta{gap:0}.paleta a{height:36px}.tocando .cor-info{right:auto;max-width:44vw}}
+@media(max-width:899px) and (max-height:480px){.tocando .cor h3{font-size:20vh!important;padding-top:70px;text-align:left;padding-left:var(--m)}.tocando .aparelho{height:84vh;top:calc((100% - var(--sobra))*.54)}.tocando .paleta{gap:0}.paleta a{height:36px}.tocando .cor-info{right:auto;max-width:44vw}}
 @media(max-width:479px){.campo.meio{grid-column:1/-1}.envio .btn{width:100%}}
 @media(max-width:359px){.srv-bateria,.srv-soft{display:block}.srv-bateria .foto,.srv-soft .foto{aspect-ratio:1/1!important;height:auto}.srv-bateria .srv-txt,.srv-soft .srv-txt{padding:22px var(--m) 0}.btn{font-size:16px;padding:0 18px;gap:10px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){
@@ -431,3 +431,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
 
 /* páginas de apoio */
 .simples{max-width:44em;padding:128px var(--m) 96px}.simples h1{font-weight:500;font-size:clamp(35px,5vw,64px);line-height:1.05;letter-spacing:-.04em;margin-bottom:32px}.simples h2{font-size:24px;letter-spacing:-.02em;margin:36px 0 10px}.simples p{color:var(--titanio)}.simples p a{text-decoration:underline;text-underline-offset:3px}.simples .btn{margin-top:36px}
+
+@supports(height:100lvh){.tocando .palco{--sobra:calc(100lvh - 100dvh);height:100lvh}}
+.em-cena .topo{transition:none}
