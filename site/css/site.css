@@ -296,7 +296,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
   .js .srv-tela{height:200vh;align-items:start}
   .js .srv-tela .foto{position:sticky;top:max(80px,calc(50vh - 22vw))}
   .js .srv-tela .srv-txt{position:sticky;top:46vh}
-  .js .srv-acess{height:210vh}
+  .js .srv-acess{height:340vh}
   .js .srv-acess .foto{position:sticky;top:64px;height:calc(100vh - 64px)}
   .js .srv-acess .srv-txt{position:sticky;inset:auto;top:calc(100vh - 170px);margin:-170px var(--m) 0;height:130px}
   .js .confianca{height:190vh;align-items:start}
@@ -306,6 +306,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
   .js .fim{display:block;height:190vh;overflow:visible}
   .js .fim-mono{position:sticky;top:0;height:100vh}
   .js .fim-texto{position:sticky;top:calc(100vh - 21vw - 40px);margin-top:calc(-21vw - 40px)}
+}
+/* no celular em pé, a foto dos acessórios também fica presa enquanto as peças entram */
+@media(max-width:899px) and (orientation:portrait) and (min-height:600px) and (prefers-reduced-motion:no-preference){
+  .js .srv-acess{height:calc(100vw + 220px + 150vh)}
+  .js .srv-acess .foto{position:sticky;top:84px;margin-bottom:220px;max-height:calc(100svh - 304px);width:100%}
+  .js .srv-acess .srv-txt{position:sticky!important;inset:auto;top:calc(84px + min(100vw,100svh - 304px));margin-top:-220px;height:220px}
+  .js .srv-acess .foto canvas{object-position:calc(36% + var(--vai,0)*14%) 50%}
 }
 /* ---------- celular e tablet */
 @media(max-width:899px){

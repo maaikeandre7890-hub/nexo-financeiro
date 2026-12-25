@@ -47,7 +47,37 @@
     const nome = c.dataset.seq, foto = c.closest('.foto');
     return { nome, c, foto, ctx: c.getContext('2d'), bloco: fixas[nome] ? $(fixas[nome]) : null, folha: null, v: null, quadro: -1 };
   });
+  // acessórios: primeiro as capinhas abrem, depois entram os outros itens flutuando (quadros soltos)
+  const EXTRA = 28, CORTE = .40, extras = [], acess = cenas.find(s => s.nome === 'acessorios');
+  const celPreso = () => estreito.matches && matchMedia('(orientation:portrait) and (min-height:600px)').matches;
+  const pintarExtra = v => {
+    let i = Math.round((v - CORTE) / (1 - CORTE) * (EXTRA - 1));
+    while (i > 0 && !extras[i]) i--;
+    if (!extras[i] || acess.quadro === 'e' + i) return;
+    const { ctx, c } = acess, W = c.width, H = c.height;
+    if (!estreito.matches) ctx.drawImage(extras[i], 0, 0, W, H);
+    else {
+      // no celular a cena recua para o conjunto inteiro caber na foto quadrada
+      const u = limite(i / 9), z = 1 - .25 * u * u * (3 - 2 * u), w = W * z, a = H * z, y = (H - a) * .62, f = a * .16;
+      ctx.fillStyle = '#080808'; ctx.fillRect(0, 0, W, H); ctx.drawImage(extras[i], (W - w) / 2, y, w, a);
+      if (z < 1) [[y, y + f], [y + a, y + a - f]].forEach(([de, ate]) => {
+        const g = ctx.createLinearGradient(0, de, 0, ate); g.addColorStop(0, '#080808'); g.addColorStop(1, 'rgba(8,8,8,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, Math.min(de, ate) - 1, W, f + 2);
+      });
+      const x = (W - w) / 2, l = w * .07;
+      if (z < 1) [[x, x + l], [x + w, x + w - l]].forEach(([de, ate]) => {
+        const g = ctx.createLinearGradient(de, 0, ate, 0); g.addColorStop(0, '#080808'); g.addColorStop(1, 'rgba(8,8,8,0)');
+        ctx.fillStyle = g; ctx.fillRect(Math.min(de, ate) - 1, 0, l + 2, H);
+      });
+    }
+    acess.quadro = 'e' + i;
+  };
   const medir = (s, h) => {
+    if (s === acess && celPreso()) {
+      const r = s.bloco.getBoundingClientRect(), fim = r.height - s.foto.offsetHeight - 220;
+      if (r.bottom < 0 || r.top > h * 1.2) return null;
+      return limite((h * .55 - r.top) / (fim + h * .55 - 84));
+    }
     if (s.bloco && !estreito.matches) {
       const r = s.bloco.getBoundingClientRect();
       if (r.bottom < 0 || r.top > h * 1.2) return null;
@@ -62,6 +92,7 @@
     if (s.nome === 'bancada') s.foto.style.setProperty('--abre', limite(v * 2.6).toFixed(3));
     if (s.nome === 'macro') passosConf.forEach((li, i) => li.classList.toggle('feito', v > .12 + i * .22));
     if (!s.folha) return;
+    if (s === acess) { if (v > CORTE && extras[0]) { s.foto.style.setProperty('--vai', limite((v - CORTE) / .2).toFixed(3)); return pintarExtra(v); } s.foto.style.setProperty('--vai', 0); v = limite(v / CORTE); }
     const n = Math.round(v * (Q - 1));
     if (n === s.quadro) return;
     const w = s.folha.naturalWidth / COL, a = s.folha.naturalHeight / LIN;
@@ -94,6 +125,12 @@
       const v = medir(s, innerHeight); pintar(s, v === null ? 0 : v); s.foto.classList.add('pronta');
     }
   };
+  if (acess && !calmo.matches) new IntersectionObserver(async (e, o) => {
+    if (!e.some(x => x.isIntersecting)) return; o.disconnect();
+    const fila = [...Array(EXTRA).keys()].sort((a, b) => (a % 4 > 0) - (b % 4 > 0) || a - b), pasta = estreito.matches ? 'm' : 'g';
+    const baixar = async () => { while (fila.length) { const i = fila.shift(), m = new Image(); m.src = `assets/acess/${pasta}/${String(i).padStart(2, '0')}.webp`; try { await m.decode(); extras[i] = m; rodarCenas(); } catch (x) { /* fica o quadro anterior */ } } };
+    await Promise.all([baixar(), baixar(), baixar()]);
+  }, { rootMargin: '250% 0px' }).observe(acess.bloco);
   if (calmo.matches) pararCenas();
   else {
     addEventListener('scroll', rodarCenas, { passive: true });
