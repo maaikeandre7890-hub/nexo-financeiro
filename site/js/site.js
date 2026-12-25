@@ -42,39 +42,37 @@
   const limite = v => Math.min(1, Math.max(0, v));
   const passosConf = $$('.conf-texto li');
   // cenas que ficam paradas na tela no computador medem o progresso pelo bloco que as segura
-  const fixas = { tela: '.srv-tela', acessorios: '.srv-acess', macro: '.confianca', monograma: '.fim' };
+  const fixas = { tela: '.srv-tela', capinhas: '.srv-acess', macro: '.confianca', monograma: '.fim' };
   const cenas = $$('canvas[data-seq]').map(c => {
     const nome = c.dataset.seq, foto = c.closest('.foto');
     return { nome, c, foto, ctx: c.getContext('2d'), bloco: fixas[nome] ? $(fixas[nome]) : null, folha: null, v: null, quadro: -1 };
   });
   // acessórios: primeiro as capinhas abrem, depois entram os outros itens flutuando (quadros soltos)
-  const EXTRA = 28, CORTE = .40, extras = [], acess = cenas.find(s => s.nome === 'acessorios');
+  const EXTRA = 28, CORTE = .40, extras = [], acess = cenas.find(s => s.nome === 'capinhas');
   const celPreso = () => estreito.matches && matchMedia('(orientation:portrait) and (min-height:600px)').matches;
   const pintarExtra = v => {
     let i = Math.round((v - CORTE) / (1 - CORTE) * (EXTRA - 1));
     while (i > 0 && !extras[i]) i--;
     if (!extras[i] || acess.quadro === 'e' + i) return;
     const { ctx, c } = acess, W = c.width, H = c.height;
-    if (!estreito.matches) ctx.drawImage(extras[i], 0, 0, W, H);
-    else {
-      // no celular a cena recua para o conjunto inteiro caber na foto quadrada
-      const u = limite(i / 9), z = 1 - .25 * u * u * (3 - 2 * u), w = W * z, a = H * z, y = (H - a) * .62, f = a * .16;
-      ctx.fillStyle = '#080808'; ctx.fillRect(0, 0, W, H); ctx.drawImage(extras[i], (W - w) / 2, y, w, a);
-      if (z < 1) [[y, y + f], [y + a, y + a - f]].forEach(([de, ate]) => {
-        const g = ctx.createLinearGradient(0, de, 0, ate); g.addColorStop(0, '#080808'); g.addColorStop(1, 'rgba(8,8,8,0)');
-        ctx.fillStyle = g; ctx.fillRect(0, Math.min(de, ate) - 1, W, f + 2);
+    // fundo transparente: a cor vem da seção; no celular a cena recua para o conjunto caber
+    const u = limite(i / 9), z = estreito.matches ? 1 - .25 * u * u * (3 - 2 * u) : 1;
+    ctx.clearRect(0, 0, W, H); ctx.drawImage(extras[i], (W - W * z) / 2, (H - H * z) * .62, W * z, H * z);
+    if (estreito.matches) {
+      // some com as bordas da cena para a sombra não terminar em linha reta
+      const y = (H - H * z) * .62, a = H * z;
+      ctx.globalCompositeOperation = 'destination-out';
+      [[y, y + a * .07 * u + 1], [y + a, y + a * .70]].forEach(([de, ate]) => {
+        const g = ctx.createLinearGradient(0, de, 0, ate); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, Math.min(de, ate), W, Math.abs(ate - de) + 1);
       });
-      const x = (W - w) / 2, l = w * .07;
-      if (z < 1) [[x, x + l], [x + w, x + w - l]].forEach(([de, ate]) => {
-        const g = ctx.createLinearGradient(de, 0, ate, 0); g.addColorStop(0, '#080808'); g.addColorStop(1, 'rgba(8,8,8,0)');
-        ctx.fillStyle = g; ctx.fillRect(Math.min(de, ate) - 1, 0, l + 2, H);
-      });
+      ctx.globalCompositeOperation = 'source-over';
     }
     acess.quadro = 'e' + i;
   };
   const medir = (s, h) => {
     if (s === acess && celPreso()) {
-      const r = s.bloco.getBoundingClientRect(), fim = r.height - s.foto.offsetHeight - 220;
+      const r = s.bloco.getBoundingClientRect(), fim = r.height - s.foto.offsetHeight - 250;
       if (r.bottom < 0 || r.top > h * 1.2) return null;
       return limite((h * .55 - r.top) / (fim + h * .55 - 84));
     }
@@ -96,6 +94,7 @@
     const n = Math.round(v * (Q - 1));
     if (n === s.quadro) return;
     const w = s.folha.naturalWidth / COL, a = s.folha.naturalHeight / LIN;
+    if (s === acess) s.ctx.clearRect(0, 0, s.c.width, s.c.height);
     s.ctx.drawImage(s.folha, (n % COL) * w + .5, Math.floor(n / COL) * a + .5, w - 1, a - 1, 0, 0, s.c.width, s.c.height);
     s.quadro = n;
   };
@@ -128,7 +127,7 @@
   if (acess && !calmo.matches) new IntersectionObserver(async (e, o) => {
     if (!e.some(x => x.isIntersecting)) return; o.disconnect();
     const fila = [...Array(EXTRA).keys()].sort((a, b) => (a % 4 > 0) - (b % 4 > 0) || a - b), pasta = estreito.matches ? 'm' : 'g';
-    const baixar = async () => { while (fila.length) { const i = fila.shift(), m = new Image(); m.src = `assets/acess/${pasta}/${String(i).padStart(2, '0')}.webp`; try { await m.decode(); extras[i] = m; rodarCenas(); } catch (x) { /* fica o quadro anterior */ } } };
+    const baixar = async () => { while (fila.length) { const i = fila.shift(), m = new Image(); m.src = `assets/extras/${pasta}/${String(i).padStart(2, '0')}.webp`; try { await m.decode(); extras[i] = m; rodarCenas(); } catch (x) { /* fica o quadro anterior */ } } };
     await Promise.all([baixar(), baixar(), baixar()]);
   }, { rootMargin: '250% 0px' }).observe(acess.bloco);
   if (calmo.matches) pararCenas();
@@ -189,6 +188,12 @@
     } catch (e) { /* sem os quadros, a imagem parada continua no lugar */ }
   };
   if (document.readyState === 'complete') carregarQuadros(); else addEventListener('load', carregarQuadros);
+
+  /* ---- acessórios: o topo acompanha o laranja da seção ---- */
+  if (acess) {
+    const pintarTopo = () => { const r = acess.bloco.getBoundingClientRect(); raiz.classList.toggle('em-acess', r.top <= 32 && r.bottom >= 32); };
+    addEventListener('scroll', pintarTopo, { passive: true }); addEventListener('resize', pintarTopo); pintarTopo();
+  }
 
   /* ---- smartphones: cada modelo pinta a tela inteira; ao sair da seção volta o preto ---- */
   const show = $('#show');

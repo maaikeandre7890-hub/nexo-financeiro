@@ -189,6 +189,19 @@ h3{font-weight:600;letter-spacing:-.02em;line-height:1.2}
 @media(hover:hover){.modelo:hover{border-color:var(--branco)}.modelo:hover h3{transform:translateX(12px)}.modelo:hover .ir svg{transform:translateX(7px)}}
 .rev-nota{margin:24px var(--m) var(--ar);max-width:46em}
 
+/* acessórios em cores: fundo laranja vivo, texto preto */
+.srv-acess{background:#F46B1A;color:var(--preto)}
+.srv-acess .foto.pronta img{visibility:hidden}
+.srv-acess .foto::after{inset:68% 0 0;background:linear-gradient(rgba(244,107,26,0),#F46B1A 58%)}
+.srv-acess .srv-txt .d{color:var(--preto)}
+.srv-acess .ir{border-color:rgba(8,8,8,.4)}
+.srv-acess .ir svg{color:var(--preto);filter:none}
+.srv-acess:focus-visible{outline-color:var(--preto)}
+@media(hover:hover){.srv-acess:hover .foto{filter:none}.srv-acess:hover .ir{border-color:var(--preto)}}
+.em-acess .topo.rolou:not(.aberto){background:rgba(244,107,26,.82)}
+.em-acess .topo:not(.aberto) :is(.nav a,.icone,.marca){color:var(--preto)}
+.em-acess .topo-btn{background:var(--preto);color:#fff}
+
 /* ---------- confiança */
 .confianca{background:var(--grafite);display:grid;grid-template-columns:52fr 48fr}
 .conf-foto{min-height:min(100vh,900px)}
@@ -309,9 +322,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-of
 }
 /* no celular em pé, a foto dos acessórios também fica presa enquanto as peças entram */
 @media(max-width:899px) and (orientation:portrait) and (min-height:600px) and (prefers-reduced-motion:no-preference){
-  .js .srv-acess{height:calc(100vw + 220px + 150vh)}
-  .js .srv-acess .foto{position:sticky;top:84px;margin-bottom:220px;max-height:calc(100svh - 304px);width:100%}
-  .js .srv-acess .srv-txt{position:sticky!important;inset:auto;top:calc(84px + min(100vw,100svh - 304px));margin-top:-220px;height:220px}
+  .js .srv-acess{height:calc(100vw + 250px + 150vh)}
+  .js .srv-acess .foto{position:sticky;top:84px;margin-bottom:250px;max-height:calc(100svh - 304px);width:100%}
+  .js .srv-acess .srv-txt{position:sticky!important;inset:auto;top:calc(84px + min(100vw,100svh - 304px));margin-top:-250px;height:250px}
   .js .srv-acess .foto canvas{object-position:calc(36% + var(--vai,0)*14%) 50%}
 }
 /* ---------- celular e tablet */
