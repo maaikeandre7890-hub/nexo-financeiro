@@ -271,7 +271,7 @@
       if (!e.some(x => x.isIntersecting)) return; o.disconnect();
       const ordem = [...Array(TOT).keys()], fila = [...ordem.filter(i => i % 7 === 0), ...ordem.filter(i => i % 7)];
       const pasta = estreito.matches ? 'm' : 'g'; if (pasta === 'm') { cv.width = 400; cv.height = 506; }
-      const baixar = async () => { while (fila.length) { const i = fila.shift(), m = new Image(); m.src = `assets/show/${pasta}/${String(i).padStart(2, '0')}.webp`; try { await m.decode(); folhas[i] = m; visto = -1; rolarShow(); } catch (x) { /* fica o quadro anterior */ } } };
+      const baixar = async () => { while (fila.length) { const i = fila.shift(), m = new Image(); m.src = `assets/desfile/${pasta}/${String(i).padStart(2, '0')}.webp`; try { await m.decode(); folhas[i] = m; visto = -1; rolarShow(); } catch (x) { /* fica o quadro anterior */ } } };
       await Promise.all([baixar(), baixar(), baixar(), baixar()]);
     }, { rootMargin: '250% 0px' }).observe(show);
     rolarShow();
