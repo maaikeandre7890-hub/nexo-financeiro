@@ -17,7 +17,7 @@
      garantia: '',                  // prazo e cobertura
      preco: '',                     // ex.: 'R$ 0.000'
      disponibilidade: 'Disponível', // Disponível | Reservado | Vendido
-     foto: '',                      // ex.: 'assets/renew/aparelhos/nome.webp' (foto do próprio aparelho)
+     foto: '',                      // ex.: 'assets/aparelhos/nome.webp' (foto do próprio aparelho)
    },
 */
 window.DARK_SMART_RENEW = {

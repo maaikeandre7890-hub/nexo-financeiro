@@ -244,20 +244,23 @@
       while (q > 0 && !folhas[q]) q--;
       if (folhas[q] && q !== visto) { cx.clearRect(0, 0, cv.width, cv.height); cx.drawImage(folhas[q], 0, 0, cv.width, cv.height); visto = q; }
     };
-    let antesShow = 0;
+    let antesShow = 0, mexeu = 0;
     const girar = agora => {
-      const alvo = lerPos(), dt = Math.min(.05, Math.max(.001, (agora - antesShow) / 1000)), r = show.getBoundingClientRect(); antesShow = agora;
+      const dt = Math.min(.05, Math.max(.001, (agora - antesShow) / 1000)), r = show.getBoundingClientRect(); antesShow = agora;
+      // se a pessoa para no meio de uma troca, o giro se completa sozinho até o modelo mais próximo
+      const preso = r.top <= 0 && r.bottom >= innerHeight, parada = performance.now() - mexeu > 170, cru = lerPos();
+      const alvo = preso && parada ? Math.min(4, Math.max(0, Math.round(cru))) : cru;
       // preso na tela segue o ritmo; quando a seção está indo embora, alcança a rolagem
-      pos = pos === null ? alvo : andar(pos, alvo, dt, r.top <= 0 && r.bottom >= innerHeight ? RITMO * .5 : .25);
+      pos = pos === null ? alvo : andar(pos, alvo, dt, preso ? RITMO * .5 : .25);
       pintarShow(pos);
-      if (pos !== alvo) requestAnimationFrame(girar); else girando = false;
+      if (pos !== alvo || (preso && !parada)) requestAnimationFrame(girar); else girando = false;
     };
     const rolarShow = () => {
       const r = show.getBoundingClientRect();
       if (r.top > innerHeight * 1.2 || r.bottom < -innerHeight * .2) { if (raiz.classList.contains('em-cena')) pintarShow(r.top > 0 ? -.6 : 4.6); pos = null; return; }
       if (!girando) { girando = true; antesShow = performance.now(); requestAnimationFrame(girar); }
     };
-    addEventListener('scroll', rolarShow, { passive: true }); addEventListener('resize', rolarShow);
+    addEventListener('scroll', () => { mexeu = performance.now(); rolarShow(); }, { passive: true }); addEventListener('resize', rolarShow);
     bolas.forEach((a, k) => a.addEventListener('click', e => {
       e.preventDefault(); const r = show.getBoundingClientRect();
       scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (k + .25) / 4.5, behavior: 'smooth' });
@@ -333,8 +336,29 @@
     const tapa = new Set(), ver = () => atende.classList.toggle('some', tapa.size > 0 || topo.classList.contains('aberto'));
     const olho = new IntersectionObserver(l => { l.forEach(x => x.isIntersecting ? tapa.add(x.target) : tapa.delete(x.target)); ver(); }, { rootMargin: '0px 0px -35% 0px' });
     ['#orcamento', '.rodape'].forEach(q => { const e = $(q); if (e) olho.observe(e); });
-    const acess = $('.srv-acess');
-    if (acess) new IntersectionObserver(l => atende.classList.toggle('alto', l[l.length - 1].isIntersecting), { rootMargin: '-60% 0px 0px 0px' }).observe(acess);
+    // some durante a rolagem e, quando a página para, volta num ponto sem texto nem botão embaixo
+    let parou = 0;
+    const acomodar = () => {
+      atende.style.setProperty('--sobe', '0px');
+      if (scrollY >= 200) {
+        const b = $('.atende-boneco', atende), L = b.offsetWidth, A = b.offsetHeight, x = innerWidth - L - parseFloat(getComputedStyle(atende).right), y = innerHeight - A - parseFloat(getComputedStyle(atende).bottom);
+        const caixas = [], faixa = document.createRange();
+        for (const e of $$('main :is(h2,h3,h4,p,a,li,dt,dd,strong,summary,.d,.ren-num,.ren-estado,.ren-familia)')) {
+          const r = e.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight || r.right < x || !r.width) continue;
+          if (e.matches('.btn')) { caixas.push(r); continue; }
+          if (getComputedStyle(e).visibility === 'hidden') continue;
+          for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) { faixa.selectNodeContents(n); caixas.push(...faixa.getClientRects()); }
+        }
+        let melhor = 0, menor = Infinity;
+        for (let s = 0; s <= innerHeight * .6; s += 12) {
+          const t = y - s, soma = caixas.reduce((k, r) => k + Math.max(0, Math.min(r.right, x + L) - Math.max(r.left, x)) * Math.max(0, Math.min(r.bottom, t + A + 4) - Math.max(r.top, t + 4)), 0);
+          if (soma < menor - 1) { menor = soma; melhor = s; } if (!soma) break;
+        }
+        atende.style.setProperty('--sobe', -melhor + 'px');
+      }
+      atende.classList.remove('andando');
+    };
+    addEventListener('scroll', () => { if (scrollY > 120) atende.classList.add('andando'); clearTimeout(parou); parou = setTimeout(acomodar, 650); }, { passive: true });
     new MutationObserver(ver).observe(topo, { attributes: true, attributeFilter: ['class'] });
     // giro lento em 3D
     if (!calmo.matches) {

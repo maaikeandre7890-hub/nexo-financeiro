@@ -87,7 +87,7 @@
     if (alvo === null) { v = null; rodando = false; for (const b of prontos.values()) b.close(); prontos.clear(); perto = false; return; }
     perto = true;
     const d = alvo - (v === null ? (v = alvo) : v);
-    v = Math.abs(d) < .001 ? alvo : v + Math.sign(d) * Math.min(Math.abs(d) * (1 - Math.exp(-dt * 11)), dt / 1.6);
+    v = Math.abs(d) < .001 ? alvo : v + Math.sign(d) * Math.min(Math.abs(d) * (1 - Math.exp(-dt * 11)), dt / 1.25);
     pintar(v, v === alvo);
     if (v !== alvo) requestAnimationFrame(passo); else rodando = false;
   };
@@ -96,7 +96,7 @@
 
   new IntersectionObserver(async (e, o) => {
     if (!e.some(x => x.isIntersecting)) return; o.disconnect();
-    const pasta = `assets/renew/${matchMedia('(max-width: 899px)').matches ? 'm' : 'g'}/`;
+    const pasta = `assets/renew2/${matchMedia('(max-width: 899px)').matches ? 'm' : 'g'}/`;
     const todos = [...Array(TOTAL).keys()], fila = [...todos.filter(i => i % 6 === 0), ...todos.filter(i => i % 6)];
     const baixar = async () => { while (fila.length) { const i = fila.shift(); try { const r = await fetch(`${pasta}${String(i).padStart(2, '0')}.webp`); if (r.ok) { blobs[i] = await r.blob(); if (perto) { feito = -1; rolar(); } } } catch (x) { /* fica o quadro mais próximo */ } } };
     await Promise.all([baixar(), baixar(), baixar(), baixar()]);
