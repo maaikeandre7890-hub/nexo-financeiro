@@ -217,6 +217,7 @@
     const estilo = getComputedStyle($('.revenda')), PRETO = [8, 8, 8];
     const rgb = cor.map(a => { const h = estilo.getPropertyValue('--' + a.dataset.cor).trim(); return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); });
     const suave = (a, b, v) => { const t = limite((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const claridade = c => { const [r, g, b] = c.map(x => (x /= 255) <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
     const mistura = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
     let visto = -1, viva = -2, pos = null, girando = false, temaAtual = '';
     // posição: -0.6 (preto) | 0 a 4 (um modelo em cada número) | 4.6 (preto)
@@ -235,7 +236,7 @@
       show.style.setProperty('--entra', ((1 - suave(-.6, -.2, p)) * 18).toFixed(2) + 'vh');
       const r = show.getBoundingClientRect(), cena = r.top <= 40 && r.bottom >= 64 && luz > .02;
       raiz.classList.toggle('em-cena', cena);
-      raiz.classList.toggle('claro', cena && fundo[0] * .3 + fundo[1] * .59 + fundo[2] * .11 > 150);
+      raiz.classList.toggle('claro', cena && claridade(fundo) > .179); // preto ou branco, o que tiver mais contraste
       const t = cena ? css : '#080808'; if (t !== temaAtual) { temaAtual = t; tema.setAttribute('content', t); }
       const n = Math.round(p), v = p > -.42 && Math.abs(p - Math.min(4, n)) < (p > 4 || p < 0 ? 1 : .38) ? Math.min(4, Math.max(0, n)) : -1;
       if (v !== viva) { viva = v; cor.forEach((a, k) => a.classList.toggle('viva', k === v)); bolas.forEach((a, k) => a.classList.toggle('viva', k === v)); }

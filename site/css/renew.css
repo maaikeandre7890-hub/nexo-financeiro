@@ -1,0 +1,113 @@
+/* DARK SMART RENEW: preto mais fundo que o do site, metal e um único azul */
+.renew{--fundo:#050505;background:var(--fundo);overflow:clip}
+
+html:not(.renew-on) .so-renew,.renew-on .fora-renew{display:none!important}
+.renew h3{font-weight:500;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+.renew [id]{scroll-margin-top:0}
+
+/* abertura */
+.ren-abre{padding:var(--ar) var(--m) clamp(40px,6vw,96px);display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,3.4vw,56px) 24px;align-items:end}
+.ren-nome{grid-column:1/-1;font-weight:800;font-size:clamp(17px,1.5vw,22px);letter-spacing:.02em;line-height:1;color:var(--titanio)}
+.ren-nome span{margin-left:.12em;font-weight:300;color:var(--branco);letter-spacing:.1em}
+.ren-abre h2{font-size:clamp(40px,7vw,120px);letter-spacing:-.05em;line-height:.99;white-space:nowrap}
+.ren-abre-txt{max-width:27em;justify-self:end;color:var(--titanio);font-size:18px}
+.ren-abre-txt .btn{margin-top:28px}
+.ren-breve{margin-top:12px;color:var(--branco)}
+
+/* filme em três atos */
+.filme{position:relative;padding:0 var(--m) var(--ar)}
+.filme canvas,.filme-linha{display:none}
+.atos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
+.ato img{width:100%;height:auto}
+.ato h3{margin-top:20px;font-size:clamp(34px,3.6vw,60px)}
+.ato p{margin-top:14px;color:var(--titanio);max-width:24em}
+.filmando .filme{height:560vh;padding:0}
+.filmando .filme-tela{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--fundo)}
+.filmando .filme canvas{display:block;position:absolute;right:clamp(0px,7vw,150px);top:32px;height:calc(100% - 32px);width:auto;aspect-ratio:1000/1200;mix-blend-mode:lighten}
+.filmando .atos{position:absolute;inset:auto auto clamp(56px,13vh,136px) var(--m);width:min(46vw,680px);display:block;z-index:1}
+.filmando .ato{position:absolute;inset:auto 0 0;visibility:hidden;transition:visibility 0s .3s}
+.filmando .ato.vivo{visibility:visible;transition:visibility 0s}
+.filmando .ato img{display:none}
+.filmando .ato h3{margin:0;font-size:clamp(56px,7.8vw,132px);line-height:.96;clip-path:inset(-10% -10% 110% -10%);transform:translateY(.18em);transition:clip-path .3s,transform .3s}
+.filmando .ato p{margin-top:22px;font-size:18px;opacity:0;transition:opacity .25s}
+.filmando .ato.vivo h3{clip-path:inset(-10% -10% -25% -10%);transform:none;transition:clip-path .7s .12s var(--curva),transform .7s .12s var(--curva)}
+.filmando .ato.vivo p{opacity:1;transition:opacity .5s .34s}
+.filmando .filme-linha{display:block;position:absolute;left:var(--m);right:var(--m);bottom:28px;height:1px;background:var(--linha)}
+.filme-linha::after{content:"";position:absolute;inset:0;background:var(--azul);transform:scaleX(var(--andou,0));transform-origin:0 0}
+
+/* padrão */
+.ren-padrao{display:grid;grid-template-columns:5fr 7fr;gap:0 clamp(32px,6vw,112px);padding:0 var(--m) var(--ar);align-items:start}
+.ren-caixa{grid-column:1/-1;margin:0 calc(-1*var(--m));aspect-ratio:16/10;max-height:104vh;width:calc(100% + 2*var(--m));-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+.ren-padrao-topo{position:sticky;top:112px;padding-top:26px}
+.ren-padrao-topo h3,.ren-linha>h3,.ren-ficha h3{font-size:clamp(35px,4.6vw,72px)}
+.ren-padrao-topo p,.ren-ficha>div>p{margin-top:20px;color:var(--titanio);max-width:22em}
+.ren-lista li{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--linha)}
+.ren-lista h4{font-weight:500;font-size:clamp(21px,1.8vw,28px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
+.ren-lista p{color:var(--titanio)}
+
+/* linha: o número do modelo é a imagem */
+.ren-linha{padding:clamp(24px,4vw,64px) var(--m) var(--ar);scroll-margin-top:64px!important}
+.ren-modelos{margin-top:clamp(40px,5vw,80px);display:grid;grid-template-columns:auto auto auto auto;justify-content:space-between;border-block:1px solid var(--linha)}
+.ren-modelos li{padding:28px 0 26px}
+.ren-familia,.ren-num,.ren-estado{display:block}
+.ren-familia{font-weight:500;color:var(--titanio)}
+.ren-num{font-weight:200;font-size:clamp(76px,14.2vw,248px);line-height:.98;letter-spacing:-.075em;margin-left:-.04em;padding-right:.06em}
+.ren-estado{margin-top:14px;font-size:15px;color:var(--titanio)}
+.ren-modelo{display:block;width:100%;padding:0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:opacity .25s}
+.ren-modelo:disabled{opacity:.42;cursor:default}
+.ren-modelo[aria-pressed=true] .ren-num{color:#6BA1FF}
+.ren-ficha{margin-top:var(--ar);display:grid;grid-template-columns:5fr 7fr;gap:40px clamp(32px,6vw,112px);align-items:start}
+.ren-ficha dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 28px}
+.ren-ficha dt{font-weight:600;font-size:18px;letter-spacing:-.015em}
+.ren-ficha dd{margin:6px 0 0;color:var(--titanio);font-size:16px;line-height:1.5}
+/* fichas reais, quando houver aparelho cadastrado */
+.ren-fichas{margin-top:clamp(40px,5vw,72px)}
+.ficha{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,3fr);gap:24px clamp(24px,4vw,64px);align-items:start;padding:36px 0;border-bottom:1px solid var(--linha)}
+.ficha[hidden]{display:none}
+.ficha-foto{grid-row:1/3;aspect-ratio:4/5;object-fit:cover;width:100%}
+.ficha:has(.ficha-foto) .ficha-dados,.ficha:has(.ficha-foto) .ficha-pe{grid-row:2}
+.ficha:has(.ficha-foto) .ficha-cab{grid-column:2/4}
+.ficha h4{font-weight:500;font-size:clamp(26px,2.6vw,42px);letter-spacing:-.04em;line-height:1.08}
+.ficha-estado{margin-top:8px;color:var(--titanio)}
+.ficha-dados{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.ficha-dados dt{font-size:15px;color:var(--titanio)}.ficha-dados dd{margin:2px 0 0}
+.ficha-preco{font-weight:500;font-size:clamp(26px,2.4vw,38px);letter-spacing:-.04em;margin-bottom:18px}
+
+/* fecho */
+.ren-fim{padding:0 var(--m) clamp(56px,7vw,112px);display:grid;grid-template-columns:1fr auto;gap:32px 48px;align-items:end}
+.ren-fim h3{font-size:clamp(38px,6.6vw,108px);max-width:11.5em}
+.ren-nota{margin:0 var(--m);padding:24px 0 clamp(48px,6vw,88px);max-width:52em}
+
+@media(max-width:899px){
+  .ren-abre{grid-template-columns:1fr;padding-bottom:24px}
+  .ren-abre h2{font-size:clamp(38px,11.4vw,84px)}
+  .ren-abre-txt{justify-self:start;font-size:17px}
+  .atos{grid-template-columns:1fr}
+  .filmando .filme{height:480vh}
+  .filmando .filme canvas{right:auto;left:50%;top:64px;height:min(calc(100% - 270px),calc(124vw*1.2));transform:translateX(-50%)}
+  .filmando .atos{left:var(--m);right:var(--m);width:auto;bottom:52px}
+  .filmando .ato h3{font-size:min(14.6vw,84px)}
+  .filmando .ato p{font-size:16px;line-height:1.5;margin-top:12px;min-height:6em;padding-right:72px}
+  .filmando .filme-linha{bottom:24px;right:calc(var(--m) + 80px)}
+  .ren-padrao{display:block}
+  .ren-caixa{aspect-ratio:1280/1024;max-height:none}
+  .ren-padrao-topo{position:static;padding:8px 0 20px}
+  .ren-lista li{grid-template-columns:1fr;padding:20px 0}
+  .ren-modelos{grid-template-columns:auto auto auto}
+  .ren-modelos li{padding:22px 0 20px}
+  .ren-modelos li:last-child{grid-column:1/-1;border-top:1px solid var(--linha)}
+  .ren-num{font-size:min(24.5vw,190px)}
+  .ren-modelos li:last-child .ren-num{font-size:min(36vw,280px)}
+  .ren-ficha{grid-template-columns:1fr;gap:32px}
+  .ren-ficha dl{grid-template-columns:1fr 1fr;gap:26px 20px}
+  .ficha{grid-template-columns:1fr}.ficha>*{grid-column:1!important;grid-row:auto!important}
+  .ren-fim{grid-template-columns:1fr}
+  .ren-fim .btn{justify-self:start}
+}
+/* tela deitada e baixinha: texto e aparelho lado a lado */
+@media(max-width:899px) and (max-height:480px){
+  .filmando .filme-tela{min-height:0}
+  .filmando .filme canvas{left:auto;right:0;top:40px;height:calc(100% - 40px);transform:none}
+  .filmando .atos{right:auto;width:50vw;bottom:40px}.filmando .ato h3{font-size:44px}.filmando .ato p{min-height:0;padding:0;font-size:15px}
+}
+@media(max-width:899px) and (min-height:481px) and (max-height:620px){.filmando .filme canvas{height:calc(100% - 236px)}.filmando .atos{bottom:40px}.filmando .ato p{font-size:15px}.filmando .filme-tela{min-height:0}}

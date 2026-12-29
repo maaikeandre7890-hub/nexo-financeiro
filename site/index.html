@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/renew.css">
 <script src="js/config.js"></script>
 <script>
 (function(c,d){d.classList.add('js');c=c||{};
@@ -49,7 +50,7 @@ if(c.modo==='ACTIVE'||p)d.classList.replace('pre','ativo');if(p)d.classList.add(
     <a class="marca" href="#inicio" aria-label="Dark Smart, voltar ao início"><span data-logo>DARK SMART</span></a>
     <nav class="nav" id="menu" aria-label="Principal">
       <a href="#inicio">Início</a>
-      <a href="#servicos">Serviços</a><a href="#smartphones">Smartphones</a>
+      <a href="#servicos">Serviços</a><a href="#smartphones">Smartphones</a><a href="#renew">Renew</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#duvidas">Dúvidas</a>
       <a class="nav-extra so-ativo" href="#orcamento">Solicitar orçamento</a>
@@ -206,6 +207,75 @@ if(c.modo==='ACTIVE'||p)d.classList.replace('pre','ativo');if(p)d.classList.add(
   <p class="mini rev-nota">Os aparelhos das imagens são criações da Dark Smart e não representam os modelos da lista. Venda sujeita à disponibilidade. As marcas citadas pertencem aos seus fabricantes, e a Dark Smart não é loja oficial deles.</p>
 </section>
 
+<section class="renew" id="renew" aria-labelledby="t-ren">
+  <div class="ren-abre">
+    <p class="ren-nome">DARK SMART <span>RENEW</span></p>
+    <h2 id="t-ren">Uma nova vida.<br>Um novo padrão.</h2>
+    <div class="ren-abre-txt">
+      <p>Smartphones selecionados, restaurados e revisados com atenção a cada detalhe. Uma experiência premium para quem quer pagar menos sem abrir mão da qualidade.</p>
+      <p class="ren-breve fora-renew">Em breve em Ribeirão Preto.</p>
+      <a class="btn" href="#renew-linha">Conheça a linha Renew <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+    </div>
+  </div>
+
+  <div class="filme" id="renew-filme">
+    <div class="filme-tela">
+      <canvas width="1000" height="1200" aria-hidden="true"></canvas>
+      <div class="atos">
+        <article class="ato"><img src="assets/renew/ato-1.webp" width="700" height="840" loading="lazy" alt="Aparelho com a tela trincada sob uma régua de luz azul"><h3>Seleção.</h3><p>Nem todo aparelho entra. A procedência é verificada e cada um passa por um diagnóstico próprio.</p></article>
+        <article class="ato"><img src="assets/renew/ato-2.webp" width="700" height="840" loading="lazy" alt="Aparelho aberto em camadas, com a bateria e a tela novas chegando para encaixar"><h3>Restauração.</h3><p>Tela, bateria, estrutura e placa são avaliadas. O que precisa ser trocado é trocado e registrado.</p></article>
+        <article class="ato"><img src="assets/renew/ato-3.webp" width="700" height="840" loading="lazy" alt="Aparelho restaurado, montado e com a tela acesa"><h3>Validação.</h3><p>Montado, ele é testado de novo. Só depois recebe o certificado e a embalagem.</p></article>
+      </div>
+      <div class="filme-linha" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="ren-padrao">
+    <figure class="foto ren-caixa"><img src="assets/seq/caixa.webp" width="1280" height="1024" loading="lazy" alt="Caixa preta com a logo da Dark Smart na tampa, aberta, com um smartphone dentro e um certificado de qualidade ao lado"><canvas data-seq="caixa" width="1280" height="1024" aria-hidden="true"></canvas></figure>
+    <div class="ren-padrao-topo"><h3>O padrão Renew.</h3><p class="fora-renew">O que estamos preparando para cada aparelho da linha.</p><p class="so-renew">O que acompanha cada aparelho da linha.</p></div>
+    <ul class="ren-lista">
+      <li><h4>Diagnóstico técnico individual</h4><p>Cada aparelho testado sozinho, função por função.</p></li>
+      <li><h4>Verificação de procedência</h4><p>A origem conferida antes de o aparelho entrar na linha.</p></li>
+      <li><h4>Revisão dos componentes</h4><p>Tela, bateria, câmeras, conectores, botões e placa.</p></li>
+      <li><h4>Transparência sobre peças substituídas</h4><p>Se uma peça foi trocada, isso fica escrito.</p></li>
+      <li><h4>Certificado de qualidade</h4><p>Documento da própria Dark Smart, com o que foi conferido e o que foi trocado.</p></li>
+      <li><h4>Embalagem exclusiva</h4><p>Uma caixa criada para a linha, porque o aparelho está começando de novo.</p></li>
+      <li><h4>Garantia</h4><p>Prazo e cobertura por escrito.</p></li>
+    </ul>
+  </div>
+
+  <div class="ren-linha" id="renew-linha">
+    <h3>Os primeiros da linha.</h3>
+    <ul class="ren-modelos" id="renew-modelos">
+      <li data-linha="iphone-13"><span class="ren-familia">iPhone</span> <span class="ren-num">13</span><span class="ren-estado">Em preparação</span></li>
+      <li data-linha="iphone-14"><span class="ren-familia">iPhone</span> <span class="ren-num">14</span><span class="ren-estado">Em preparação</span></li>
+      <li data-linha="iphone-15"><span class="ren-familia">iPhone</span> <span class="ren-num">15</span><span class="ren-estado">Em preparação</span></li>
+      <li data-linha="galaxy-ultra"><span class="ren-familia">Galaxy</span> <span class="ren-num">Ultra</span><span class="ren-estado">Em preparação</span></li>
+    </ul>
+    <div class="ren-ficha fora-renew">
+      <div><h3>Cada aparelho com a sua ficha.</h3><p>Quando a linha abrir, você vai ver tudo isto antes de decidir.</p></div>
+      <dl>
+        <div><dt>Modelo</dt><dd>O nome completo do aparelho.</dd></div>
+        <div><dt>Capacidade</dt><dd>O espaço de armazenamento.</dd></div>
+        <div><dt>Cor</dt><dd>A cor real, vista em foto do próprio aparelho.</dd></div>
+        <div><dt>Condição estética</dt><dd>Marcas de uso descritas sem rodeio.</dd></div>
+        <div><dt>Saúde da bateria</dt><dd>A medição feita no aparelho.</dd></div>
+        <div><dt>Peças substituídas</dt><dd>O histórico do que foi trocado.</dd></div>
+        <div><dt>Garantia</dt><dd>Prazo e cobertura.</dd></div>
+        <div><dt>Preço</dt><dd>O valor daquele aparelho.</dd></div>
+        <div><dt>Disponibilidade</dt><dd>Se ele ainda está à venda.</dd></div>
+      </dl>
+    </div>
+    <div class="ren-fichas so-renew" id="renew-fichas"></div>
+  </div>
+
+  <div class="ren-fim fora-renew">
+    <h3>Uma nova experiência em smartphones está chegando.</h3>
+    <a class="btn" data-insta href="https://www.instagram.com/darksmart_/" target="_blank" rel="noopener noreferrer">Acompanhe o lançamento <svg aria-hidden="true"><use href="#i-seta"/></svg></a>
+  </div>
+  <p class="mini ren-nota"><span class="fora-renew">Linha em desenvolvimento. </span>Os aparelhos, a embalagem e o certificado das imagens são ilustrativos. A Dark Smart Renew é independente e não tem vínculo com a Apple ou a Samsung.</p>
+</section>
+
 <section class="confianca" aria-labelledby="t-conf">
   <figure class="foto conf-foto"><img src="assets/seq/macro.webp" data-parada="assets/macro-1500.webp" width="864" height="864" loading="lazy" alt="Ponta de uma chave de precisão encaixada em um parafuso minúsculo, sobre metal escuro"><canvas data-seq="macro" width="864" height="864" aria-hidden="true"></canvas></figure>
   <div class="conf-texto">
@@ -287,7 +357,7 @@ if(c.modo==='ACTIVE'||p)d.classList.replace('pre','ativo');if(p)d.classList.add(
 <footer class="rodape">
   <div class="rod-logo"><img src="assets/logo-dark-smart.webp" width="641" height="717" alt="Logo da Dark Smart: as letras D e S em metal, com um celular e uma chave de precisão" loading="lazy" decoding="async"><p>Seu celular quebrou?<br>A gente resolve.</p></div>
   <div><p class="rod-marca">DARK SMART</p><p>Assistência técnica, acessórios e smartphones.<br>Ribeirão Preto — SP</p></div>
-  <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#smartphones">Smartphones</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a data-insta href="https://www.instagram.com/darksmart_/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="privacidade.html">Privacidade</a></nav>
+  <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#smartphones">Smartphones</a><a href="#renew">Renew</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a><a data-insta href="https://www.instagram.com/darksmart_/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="privacidade.html">Privacidade</a></nav>
   <p class="mini">© 2026 Dark Smart. Imagens ilustrativas.</p>
 </footer>
 
@@ -295,6 +365,8 @@ if(c.modo==='ACTIVE'||p)d.classList.replace('pre','ativo');if(p)d.classList.add(
   <span class="atende-txt"><b>Fale com a gente</b><span data-atende-canal>pelo Instagram</span></span>
   <span class="atende-boneco" aria-hidden="true"><img src="assets/atendente.webp" width="228" height="228" alt="" loading="lazy"><canvas width="228" height="228"></canvas></span>
 </a>
+<script src="js/renew-catalogo.js"></script>
+<script src="js/renew.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
